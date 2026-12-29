@@ -4,7 +4,7 @@ Static site, no dependencies. Open `index.html`, or serve the folder.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: posters wall, browse by product or student |
+| `index.html` | Home: browse by product or student, index or grid, search |
 | `projects/<slug>/` | One case study per project |
 | `projects/diagnostic-robotics-triage/` | Sample, from the instructor's portfolio |
 | `assets/` | The one shared design (CSS, JS, fonts) |
@@ -16,4 +16,4 @@ Static site, no dependencies. Open `index.html`, or serve the folder.
 2. In `data/projects.json` set that project's `title` and `cover`.
 3. Run `python3 build.py`.
 
-Without a `cover`, a generated poster is used. Student names in English are transliterations: check them.
+Without a `cover`, a placeholder drawing is used. Student names in English are transliterations: check them.

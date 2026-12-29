@@ -1,23 +1,15 @@
-// Posters (generated cover art), image zoom and reveal-on-scroll. Shared by every page.
+// Placeholder cover art, image zoom and reveal-on-scroll. Shared by every page.
 (function(){
-  const C={deep:'#2a1470',acc:'#5b35e8',lilac:'#c8bbff',soft:'#f1edff',white:'#fff'};
-  const THEMES=[[C.deep,C.acc,C.lilac,C.white],[C.acc,C.deep,C.lilac,C.white],[C.lilac,C.acc,C.white,C.deep],[C.soft,C.lilac,C.acc,C.deep]];
-  const rect=(x,y,w,h,r,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${extra}/>`;
-  const dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-  const ART=[
-    (a,b)=>[0,1,2,3].map(i=>`<circle cx="200" cy="190" r="${170-i*42}" fill="${i%2?b:a}"/>`).join(''),
-    (a,b)=>`<g transform="rotate(-14 200 200)">${rect(60,70,150,270,30,a)}${rect(190,30,150,270,30,b)}${dot(265,250,28,a)}</g>`,
-    (a,b)=>{let s='';for(let i=0;i<5;i++)for(let j=0;j<5;j++)s+=dot(52+i*74,52+j*70,(i*j+i)%4?14:30,(i+j)%3?a:b);return s},
-    (a,b)=>`<path d="M40 340V190a160 160 0 0 1 320 0v150h-90V190a70 70 0 0 0-140 0v150z" fill="${a}"/>${dot(200,200,42,b)}`,
-    (a,b)=>[0,1,2,3,4].map(i=>rect(40+(i%2)*70,44+i*62,250,46,23,i===2?b:a)).join(''),
-    (a,b)=>`<path d="M0 0H400L0 360Z" fill="${a}"/>${dot(255,220,105,b)}`
-  ];
-  window.poster=function(n,word,label){
-    const [bg,a,b,ink]=THEMES[n%4];
-    const size=Math.min(92,Math.floor(560/Math.max(word.length,5)));
-    return `<svg viewBox="0 0 400 500" role="img" aria-label="${label||word}">${rect(0,0,400,500,0,bg)}${ART[n%6](a,b)}<text x="30" y="462" font-size="${size}" fill="${ink}">${word}</text></svg>`;
+  // Placeholder drawing of a phone or laptop, used until a project has a cover image
+  window.art=(d,k)=>{k%=3;
+    const r=(x,y,w,h,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="currentColor" opacity="${o}"/>`;
+    const frame=(x,y,w,h,rx)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="currentColor" stroke-width="3"/>`;
+    const body=d==='laptop'
+      ?frame(30,8,140,92,6)+r(40,18,120,k?14:22,.2)+r(40,k?40:48,50+k*15,8,.45)+r(40,k?54:62,90,8,.2)+r(40,k?68:76,70,8,.2)+'<path d="M14 104h172l-10 14H24z" fill="currentColor" opacity=".8"/>'
+      :frame(72,4,56,122,10)+r(80,16+k*6,40,k===1?44:30,.2)+r(80,k===1?72:58,24+k*6,6,.5)+r(80,k===1?84:70,40,6,.2)+r(80,k===1?96:82,32,6,.2)+`<circle cx="${k===2?112:100}" cy="112" r="6" fill="currentColor" opacity=".8"/>`;
+    return `<svg viewBox="0 0 200 130" aria-hidden="true">${body}</svg>`;
   };
-  document.querySelectorAll('[data-poster]').forEach(e=>e.innerHTML=window.poster(+e.dataset.poster,e.dataset.word));
+  document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=window.art(e.dataset.art,+e.dataset.n));
 
   const zoomable=document.querySelectorAll('.shot img');
   if(zoomable.length){

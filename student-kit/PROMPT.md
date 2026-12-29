@@ -32,7 +32,7 @@ Attached are the course template (HTML), my own content, and my images. Produce 
 **Finally, give me:**
 1. The full `index.html`.
 2. A table: my file name → new name in `img/`.
-3. This JSON entry: `{"slug": "...", "product": "...", "students": [["English name", "Hebrew name"]], "title": "<feature name>", "cover": "img/cover.png"}` — `cover` is a portrait (4:5) image of mine, or `""`.
+3. This JSON entry: `{"slug": "...", "product": "...", "students": [["English name", "Hebrew name"]], "title": "<feature name>", "cover": "img/cover.png"}` — `cover` is a landscape (4:3) image of mine, or `""`.
 4. A short list of what was left out because I didn't provide it.
 
 If the template is not attached, ask for it and stop. Do not create your own design.

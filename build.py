@@ -38,7 +38,7 @@ for n, p in enumerate(data["projects"]):
       <h1>Case study in progress</h1>
       <p class="lede">By {names}. The full story will appear here once it is submitted.</p>
     </div>
-    <div class="narrow poster" data-poster="{n}" data-word="{product}"></div>
+    <div class="art" data-art="{p["device"]}" data-n="{n}"></div>
   </div>
   <ol class="steps" style="margin-top:48px">{steps}</ol>
 </div></header>
