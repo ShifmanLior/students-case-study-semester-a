@@ -9,7 +9,7 @@
 </head>
 <body class="home">
 <header class="hd pad">
-  <p id="course"></p>
+  <p id="course" class="course"></p>
   <img src="assets/school-logo.png" alt="School of Design, University of Haifa" width="500" height="92">
 </header>
 <main class="pad">
@@ -43,7 +43,7 @@
     }).join('')+card(guide);
     window.motion($('out'));
   }
-  $('course').textContent=D.course+' · '+D.term; $('foot').textContent=D.course+' · '+D.term;
+  $('course').innerHTML=`<b>${esc(D.course)}</b><small>${esc(D.term)}</small>`; $('foot').textContent=D.course+' · '+D.term;
   document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>draw(b.dataset.by));
   draw('p');
 })();
