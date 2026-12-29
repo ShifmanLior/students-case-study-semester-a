@@ -6,7 +6,7 @@ Static site, no dependencies. Open `index.html`, or serve the folder.
 |---|---|
 | `index.html` | Home: project grid, sorted by product or by student |
 | `projects/<slug>/` | One case study per project |
-| `projects/diagnostic-robotics-triage/` | Sample, from the instructor's portfolio |
+| `projects/guide/` | Page guide: what goes where |
 | `assets/` | The one shared design (CSS, JS, fonts) |
 | `data/projects.json` | Projects and students |
 | `student-kit/` | Prompt and template; `student-kit.zip` is what you send students |

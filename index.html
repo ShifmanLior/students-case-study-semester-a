@@ -32,7 +32,6 @@
   const sur=n=>n.split(' ').slice(-1)[0];
   const names=p=>p.students.map(s=>s[0]).sort((a,b)=>sur(a).localeCompare(sur(b)));
   const cover=p=>p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:art(p.device,p.i);
-  const sample={href:'projects/diagnostic-robotics-triage/index.html',head:'Diagnostic Robotics',sub:'Conveying the right information to doctors',who:'Course sample · Lior Shifman',cover:'<img src="projects/diagnostic-robotics-triage/img/cover.webp" alt="">'};
   const guide={href:'projects/guide/index.html',head:'Page guide',sub:'What goes where on your page',who:'For students',cover:'<div class="slot"><b>What goes where?</b></div>'};
   const card=c=>`<a class="work" href="${c.href}"><div class="art">${c.cover}</div><h2>${c.head}</h2><p>${c.sub?`<b>${c.sub}</b><br>`:''}${c.who}</p></a>`;
   function draw(by){
@@ -41,7 +40,7 @@
     $('out').innerHTML=list.map(p=>{
       const n=and(names(p).map(esc)), product=esc(p.product), title=esc(p.title||'');
       return card(by==='p'?{href:p.href,cover:cover(p),head:product,sub:title,who:n}:{href:p.href,cover:cover(p),head:n,sub:title,who:product});
-    }).join('')+card(sample)+card(guide);
+    }).join('')+card(guide);
   }
   $('course').textContent=D.course+' · '+D.term; $('foot').textContent=D.course+' · '+D.term;
   document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>draw(b.dataset.by));
