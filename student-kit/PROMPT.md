@@ -44,3 +44,7 @@ Put my three strongest final screens at the top. Attached are the course templat
 4. A short list of what was left out because I didn't provide it.
 
 If the template is not attached, ask for it and stop. Do not create your own design.
+
+Visuals can be screenshots, photos, diagrams, charts, sketches, video or animation (GIF, or a muted looping MP4). Use only the files I give you.
+
+Text layouts you may use, only these classes, chosen by what the content is: `lead` (opening paragraph), `two` (longer text in two columns), `quote` (a real user quote), `results` (real numbers only), `job` (problem statement or Job To Be Done), `list` (ordered items), `terms` (name and explanation), `table` (options compared). The page guide shows each one.

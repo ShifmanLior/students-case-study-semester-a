@@ -1,0 +1,1 @@
+Product logos for the home page. One file per product, named: fitpros, vmix, scout8, tabit, uber, bookingcom, wolt, mondaycom (.svg or .png). Shown in black and white. Run python3 build.py after adding.
