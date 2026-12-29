@@ -12,6 +12,25 @@
   document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=window.art(e.dataset.art,+e.dataset.n));
 
   document.querySelectorAll('.chart').forEach(c=>c.querySelectorAll('[data-v]').forEach(b=>b.style.setProperty('--h',(b.dataset.v/c.dataset.max*78)+'%')));
+  // Videos that play by themselves stay still for people who ask for less motion
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  window.motion=root=>root.querySelectorAll('video[autoplay]').forEach(v=>{v.muted=true;if(calm.matches){v.autoplay=false;v.pause();v.controls=true}});
+  window.motion(document);
+
+  // Round cursor: inverts what is under it, grows over anything clickable, shrinks on press
+  if(matchMedia('(pointer: fine)').matches){
+    const dot=document.createElement('div');dot.className='cursor';dot.setAttribute('aria-hidden','true');document.body.append(dot);
+    addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse')return;
+      document.documentElement.classList.add('has-cursor');
+      dot.style.translate=`${e.clientX}px ${e.clientY}px`;
+      dot.classList.toggle('big',!!e.target.closest('a,button,.shot img,summary,video'));
+    });
+    addEventListener('pointerdown',()=>dot.classList.add('down'));
+    addEventListener('pointerup',()=>dot.classList.remove('down'));
+    document.documentElement.addEventListener('pointerleave',()=>document.documentElement.classList.remove('has-cursor'));
+  }
+
   const zoomable=document.querySelectorAll('.shot img');
   if(zoomable.length){
     const d=document.createElement('dialog');d.className='zoom';d.setAttribute('aria-label','Enlarged image');

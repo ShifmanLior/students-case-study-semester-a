@@ -260,3 +260,21 @@ figcaption{font-size:14px;line-height:1.5}
 code{font-size:13px}
 @media(max-width:640px){.two,.terms div{grid-template-columns:minmax(0,1fr);gap:4px}.terms dd{grid-column:auto}}
 .work .art img.logo{width:44%;height:44%;object-fit:contain;filter:grayscale(1)}
+
+/* ---------- key visual: the same on the home page and on the project page ---------- */
+.keyvisual{margin-bottom:24px}
+.keyvisual img,.keyvisual video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}
+.keyvisual .slot{aspect-ratio:16/10;width:100%;min-height:0}
+.work .art{aspect-ratio:16/10}
+.work .art video{width:100%;height:100%;object-fit:cover}
+
+/* ---------- round cursor ---------- */
+.cursor{position:fixed;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:99;opacity:0;scale:1;transition:scale .18s ease,opacity .18s}
+.has-cursor .cursor{opacity:1}
+.has-cursor,.has-cursor *{cursor:none!important}
+.cursor.big{scale:3}
+.cursor.down{scale:.7}
+.cursor.big.down{scale:2.2}
+/* the enlarged-image window sits above the page, so it keeps the normal cursor */
+.has-cursor dialog.zoom,.has-cursor dialog.zoom *{cursor:zoom-out!important}
+@media(prefers-reduced-motion:reduce){.cursor{transition:none}}

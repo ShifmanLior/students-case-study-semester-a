@@ -9,6 +9,11 @@ data = json.loads((root / "data/projects.json").read_text(encoding="utf-8"))
 for p in data["projects"]:
     key = "".join(ch for ch in p["product"].lower() if ch.isalnum())
     p["logo"] = next((f"assets/logos/{key}{e}" for e in (".svg", ".png") if (root / f"assets/logos/{key}{e}").exists()), "")
+for p in data["projects"]:
+    # one key visual per project, used on the home page and at the top of its page
+    if not p["cover"]:
+        p["cover"] = next((f"img/cover.{e}" for e in ("mp4", "webp", "gif", "png", "jpg", "svg")
+                           if (root / "projects" / p["slug"] / f"img/cover.{e}").exists()), "")
 (root / "assets/projects.js").write_text(
     "window.SHOWCASE=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
@@ -90,6 +95,14 @@ for p in data["projects"]:
     product = html.escape(p["product"])
     screens = phones("Key screen", "Second screen", "Third screen")
     page.parent.mkdir(parents=True, exist_ok=True)
+    src = html.escape(p["cover"])
+    if not src:
+        media = '<div class="slot video-slot"><b>Key visual: image, video or animation</b></div>'
+    elif src.endswith((".mp4", ".webm")):
+        media = f'<video src="{src}" autoplay muted loop playsinline></video>'
+    else:
+        media = f'<img src="{src}" alt="Key visual">'
+    key = f'<figure class="keyvisual">{media}<figcaption>{L1}</figcaption></figure>'
     page.write_text(f"""<!DOCTYPE html>
 {MARK}
 <html lang="en">
@@ -106,7 +119,7 @@ for p in data["projects"]:
   <h1>Feature name</h1>
   <p class="lede">{L1}</p>
 </div>
-<div class="wrap"><div class="stageset">{screens}</div>
+<div class="wrap">{key}<div class="stageset">{screens}</div>
   <dl class="meta">
     <div><dt>Designed by</dt><dd>{names}</dd></div>
     <div><dt>For</dt><dd>Lorem ipsum</dd></div>

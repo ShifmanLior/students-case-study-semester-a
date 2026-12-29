@@ -40,7 +40,7 @@ Put my three strongest final screens at the top. Attached are the course templat
 **Finally, give me:**
 1. The full `index.html`.
 2. A table: my file name → new name in `img/`.
-3. This JSON entry: `{"slug": "...", "product": "...", "students": [["English name", "Hebrew name"]], "title": "<feature name>", "cover": "img/cover.png"}` — `cover` is a landscape (4:3) image of mine, or `""`.
+3. This JSON entry: `{"slug": "...", "product": "...", "students": [["English name", "Hebrew name"]], "title": "<feature name>", "cover": "img/cover.png"}` — `cover` is my one key visual, landscape 16:10: `img/cover.png`, `.jpg`, `.gif` or a muted looping `.mp4`. It is shown on the home page and at the top of my page. Use `""` if I gave none, and then remove the `keyvisual` figure.
 4. A short list of what was left out because I didn't provide it.
 
 If the template is not attached, ask for it and stop. Do not create your own design.
