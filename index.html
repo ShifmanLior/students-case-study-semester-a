@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Design Graduate Showcase</title>
+<meta name="claude:search" content="A course showcase website for digital product design projects, browsable by product or by student. Each project opens a case study page. White, airy, purple accent, with a moving wall of poster covers.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="course"></span><span id="term"></span></div></div>
+<header class="intro"><div class="wrap">
+  <h1>Products you know.<br><em>Features</em> they don’t have yet.</h1>
+  <div class="intro-row">
+    <p class="lede">Each team picked a product already in people’s hands, found where it falls short, and designed one new feature, from brief to success metrics.</p>
+    <ul class="counts" id="counts"></ul>
+  </div>
+</div></header>
+<div class="wallbox"><div class="wall" id="wall" aria-label="Project posters"></div></div>
+
+<main class="wrap">
+  <div class="bar">
+    <h2>The projects</h2>
+    <div class="toggle" role="group" aria-label="Browse by">
+      <button type="button" data-view="products">By product</button>
+      <button type="button" data-view="students">By student</button>
+    </div>
+  </div>
+  <div id="view"></div>
+
+  <a class="feature" href="projects/diagnostic-robotics-triage/index.html">
+    <div>
+      <p class="sample">Course sample · instructor’s own work</p>
+      <h2>Conveying the right information to doctors</h2>
+      <p class="small">Lior Shifman · Diagnostic Robotics · 2020–21</p>
+      <span class="btn">Read the case study</span>
+    </div>
+    <img src="projects/diagnostic-robotics-triage/img/screens.webp" alt="The symptom pre-menu on mobile, tablet and desktop">
+  </a>
+</main>
+<footer><div class="wrap"><span id="foot"></span><span>Product names belong to their owners. Student concepts, not affiliated.</span></div></footer>
+
+<script src="assets/projects.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  const D=window.SHOWCASE, P=D.projects.map((p,i)=>({...p,i,href:`projects/${p.slug}/index.html`,names:p.students.map(s=>s[0]).join(', ')}));
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const art=p=>`<span class="poster">${p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:poster(p.i,esc(p.product),esc(p.product+' project'))}</span>`;
+  const students=P.flatMap(p=>p.students.map(s=>({en:s[0],he:s[1],p}))).sort((a,b)=>a.en.localeCompare(b.en));
+  $('course').textContent=D.course; $('term').textContent=D.term; $('foot').textContent=D.course+' · '+D.term;
+  $('counts').innerHTML=[[P.length,'projects'],[students.length,'designers'],[new Set(P.map(p=>p.product)).size,'products']].map(([n,l])=>`<li><b>${n}</b>${l}</li>`).join('');
+
+  // two drifting lanes; each is doubled so the loop has no seam
+  const lane=list=>{const h=copy=>list.map(p=>`<a href="${p.href}" ${copy?'aria-hidden="true" tabindex="-1"':`aria-label="${esc(p.product+', '+p.names)}"`}>${art(p)}</a>`).join('');return `<div class="lane">${h(false)}${h(true)}</div>`};
+  $('wall').innerHTML=lane(P)+lane([...P.slice(4),...P.slice(0,4)].reverse());
+
+  const views={
+    products:()=>`<div class="gallery">${[...P].sort((a,b)=>a.product.localeCompare(b.product)).map(p=>`<a class="card" href="${p.href}">${art(p)}<h3>${esc(p.title||p.product)}</h3><p>${p.title?esc(p.product)+' · ':''}${esc(p.names)}</p></a>`).join('')}</div>`,
+    students:()=>`<ul class="roster">${students.map(s=>`<li><a href="${s.p.href}"><span class="n">${esc(s.en)}<span class="he" lang="he" dir="rtl">${esc(s.he)}</span></span><span>${esc(s.p.product)}${s.p.title?' · '+esc(s.p.title):''}</span>${art(s.p)}</a></li>`).join('')}</ul>`
+  };
+  function show(v){
+    if(!views[v])v='products';
+    $('view').innerHTML=views[v]();
+    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+    window.reveal&&reveal($('view').querySelectorAll('.card,.roster li'));
+  }
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{try{history.replaceState(null,'','#'+b.dataset.view)}catch(e){}show(b.dataset.view)});
+  addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
