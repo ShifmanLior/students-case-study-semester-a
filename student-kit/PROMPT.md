@@ -23,7 +23,7 @@ Put my three strongest final screens at the top. Attached are the course templat
 - What goes where:
   1. Background & research: the product, the user, what we did; the current product (screens, flow) with explanation; research methods, videos, data, charts, insights. Everything needed to understand the world of the product.
   2. The problem: the problems found and the main one; priority and why; evidence of the problem and of the need (usage, user videos, data); assumptions; job to be done.
-  3. Design: sketches and options, each with its goal; every case (screen) in an option shows directly under it what works and what does not (`cases` / `case`); comparison and evidence; mockup video, behaviours, screen map, final screens.
+  3. Solution: sketches and options, each with its goal; every case (screen) in an option shows directly under it what works and what does not (`cases` / `case`); comparison and evidence; mockup video, behaviours, screen map, final screens.
   4. Testing & measurement: what was tested and what happened; how success and failure are measured; results.
 - Videos: use `<figure class="video"><video controls src="img/name.mp4"></video><figcaption>…</figcaption></figure>`. Keep each clip short and under 25 MB.
 - This is a case study, not a product landing page: no slogans, marketing copy or calls to action, and no product branding outside my screenshots.
@@ -47,7 +47,7 @@ If the template is not attached, ask for it and stop. Do not create your own des
 
 Visuals can be screenshots, photos, diagrams, charts, sketches, video or animation (GIF, or a muted looping MP4). Use only the files I give you.
 
-Text layouts you may use, only these classes, chosen by what the content is: `lead` (opening paragraph), `two` (longer text in two columns), `quote` (a real user quote), `job` (problem statement or Job To Be Done), `list` (ordered items), `terms` (name and explanation). The page guide shows each one.
+Text layouts you may use, only these classes, chosen by what the content is: `lead` ("Lead paragraph" in the page guide: opening paragraph), `two` ("Two columns" in the page guide: longer text in two columns), `quote` ("Quote" in the page guide: a real user quote), `job` ("Statement" in the page guide: problem statement or Job To Be Done), `list` ("Numbered list" in the page guide: ordered items), `terms` ("Terms" in the page guide: name and explanation). The page guide shows each one.
 
 The visual leads the page. Keep text short: at most two or three sentences between visuals, and vary the text layouts. The hero has one visual only, which may be a GIF or a muted looping video. Ask me which hero I want: title above the visual (default), text on the visual at bottom left (`keyvisual over`), or text centred on the visual (`keyvisual over center`). The page guide shows all three.
 

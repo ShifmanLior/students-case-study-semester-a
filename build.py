@@ -91,7 +91,7 @@ BODY = (
               job,
               slot("Evidence: photo, video or journey map"),
               block("Problems by priority", pair(items("Problem A (chosen)", "Problem B", "Problem C"), "Image of the problem")))
-    + section(3, "design", "Design",
+    + section(3, "design", "Solution",
               slot("Sketches"),
               option("Option A"),
               option("Option B"),
