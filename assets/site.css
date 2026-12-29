@@ -352,3 +352,4 @@ h1,.hero h1,.ttl h1,.head h2,.kv-title,.results strong{font-weight:300}
 .seg button{border-width:1px}
 .slot b{font-weight:400;color:var(--mute)}
 .slider-nav button{border-color:var(--line);border-radius:50%;font-weight:300}
+.ttl{padding-bottom:24px}.ttl h1{margin:0}
