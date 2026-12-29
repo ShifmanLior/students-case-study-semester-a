@@ -36,8 +36,6 @@ def phones(*titles):
 
 
 def block(title, inner):
-    if inner.startswith(("<figure", '<div class="phones">')):
-        inner = f"<p>{L2}</p>" + inner
     return f"<div><h3>{title}</h3>{inner}</div>"
 
 
@@ -47,44 +45,52 @@ def option(title):
             f'{phones("Wireframe", "Wireframe")}<div class="pros">{pros}</div></div>')
 
 
-BRIEF = {'background': 'This part can explain the product and who uses it, the user and the situation, what you did and with how many people, and the main insights. It can show screenshots of the product today, photos from interviews or observation, video of people using it, charts, the current flow, a screen map or an affinity map.', 'problem': 'This part can explain the problem in one or two sentences, where and when it happens, other problems you found and their priority, your assumptions and Jobs To Be Done. It can show annotated screenshots, a journey map with the pain points, a priority matrix, quotes and app reviews, charts, or video of the moment it fails.', 'design': 'This part can explain each option and its goal, the key design decisions, advantages and disadvantages, and why you chose this direction. It can show sketches, Crazy 8, wireframes, flow and screen diagrams, mockups and components, animations of transitions and behaviour, or a prototype video.', 'testing': 'This part can explain who tested and which tasks, what happened, what you changed, and how you measure success and failure. It can show photos or video of the test sessions, screens before and after, an animation of the fix, or charts of the results.'}
-
-
-def brief(k):
-    return f'<p class="brief">{BRIEF[k]}</p>'
-
-
 def section(n, ident, name, *blocks):
     cls = ' class="dark"' if ident == "testing" else ""
     return (f'<section id="{ident}"{cls}><div class="wrap">\n'
             f'  <div class="head"><div class="stage"><b>{n}</b>{name}</div><h2>{H}</h2></div>\n'
-            f'  <div class="body"><div class="col">\n' + brief(ident) + "\n" + "\n".join(blocks) + "\n  </div></div>\n</div></section>\n")
+            f'  <div class="body"><div class="col">\n' + "\n".join(blocks) + "\n  </div></div>\n</div></section>\n")
+
+
+S = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+lead = f'<p class="lead">{S}</p>'
+two = f'<div class="two"><p>{L1}</p><p>{L1}</p></div>'
+quote = f'<blockquote class="quote"><p>“{S}”</p><footer>Lorem ipsum, dolor</footer></blockquote>'
+job = '<p class="job">When <b>lorem ipsum</b>, I want to <b>dolor sit amet</b>, so I can <b>consectetur</b>.</p>'
+
+
+def items(*names):
+    return '<ol class="list">' + "".join(f"<li>{n}</li>" for n in names) + "</ol>"
+
+
+def terms(*names):
+    return '<dl class="terms">' + "".join(f"<div><dt>{n}</dt><dd>{S}</dd></div>" for n in names) + "</dl>"
 
 
 BODY = (
     section(1, "background", "Background &amp; research",
-            block("Overview", cols("The product", "The user", "What we did")),
-            block("The product today", phones("Current screen", "Current screen", "Current screen")),
-            block("Research", cols("Method", "Method")),
-            block("Research video", slot("Research video", "video-slot")),
-            block("Data", slot("Data and charts")),
-            block("Insights", '<div class="ins">' + "".join(f"<article><h3>Insight {i}</h3><p>{L1}</p></article>" for i in (1, 2, 3)) + "</div>"))
+            lead,
+            phones("Current screen", "Current screen", "Current screen"),
+            terms("The product", "The user", "What we did"),
+            slot("Research video", "video-slot"),
+            quote,
+            slot("Data, charts or current flow"))
     + section(2, "problem", "The problem",
-              block("Problem statement", f"<p>{L2}</p>"),
-              block("Problems by priority", '<ul class="rows">' + "".join(
-                  f'<li><h3>Problem {c}</h3><span class="pill{y}">{t}</span><span class="res">{L1}</span></li>'
-                  for c, t, y in (("A", "Chosen", " yes"), ("B", "Later", ""), ("C", "Out of scope", ""))) + "</ul>"),
-              block("Evidence", slot("Evidence: quote, video or data")))
+              job,
+              slot("Evidence: photo, video or journey map"),
+              block("Problems by priority", items("Problem A (chosen)", "Problem B", "Problem C")))
     + section(3, "design", "Design",
-              block("Sketches", slot("Sketches")),
+              slot("Sketches"),
               option("Option A"),
               option("Option B"),
-              block("Prototype and animations", slot("Prototype video or animation", "video-slot")),
-              block("Final screens", phones("Screen", "Screen", "Screen")))
+              slot("Prototype video or animation", "video-slot"),
+              phones("Final screen", "Final screen", "Final screen"),
+              terms("Decision 1", "Decision 2"))
     + section(4, "testing", "Testing &amp; measurement",
-              block("Testing", cols("The test", "What happened", "What changed")),
-              block("Before and after", slot("Test video or before and after", "video-slot")),
-              block("Measurement", cols("Success measure", "Failure measure")))
+              lead,
+              slot("Test video or before and after", "video-slot"),
+              two,
+              cols("Success measure", "Failure measure"))
 )
 
 for p in data["projects"]:
@@ -93,7 +99,6 @@ for p in data["projects"]:
         continue
     names = ", ".join(s[0] for s in p["students"])
     product = html.escape(p["product"])
-    screens = phones("Key screen", "Second screen", "Third screen")
     page.parent.mkdir(parents=True, exist_ok=True)
     src = next((f"img/hero.{e}" for e in ("mp4", "webp", "gif", "png", "jpg", "svg")
                 if (page.parent / f"img/hero.{e}").exists()), "")
@@ -120,7 +125,7 @@ for p in data["projects"]:
   <h1>Feature name</h1>
   <p class="lede">{L1}</p>
 </div>
-<div class="wrap">{key}<div class="stageset">{screens}</div>
+<div class="wrap">{key}
   <dl class="meta">
     <div><dt>Designed by</dt><dd>{names}</dd></div>
     <div><dt>For</dt><dd>Lorem ipsum</dd></div>

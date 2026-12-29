@@ -272,3 +272,16 @@ code{font-size:13px}
 @media(prefers-reduced-motion:reduce){.cursor{transition:none}}
 
 .brief,.col>.brief{display:block;max-width:66ch;margin:0;font-size:19px;line-height:1.55;color:var(--mute)}
+
+/* ---------- three hero structures ---------- */
+.kv-title{font-size:clamp(30px,3.6vw,48px);font-weight:500;line-height:1.1;margin:8px 0}
+.kv-media{aspect-ratio:16/10;background:#3a3a3a;color:#bbb;display:flex;align-items:flex-start;justify-content:flex-end;padding:20px;font-size:14px}
+.kv-demo .kv-media{background:var(--soft);color:var(--mute);margin-top:20px}
+.kv,.keyvisual.over{position:relative}
+.kv-text{position:absolute;inset:auto 0 0 0;padding:clamp(16px,4vw,48px);color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.7))}
+.kv-text>*{color:#fff;margin-bottom:0}
+.kv-text h1{margin:8px 0}
+.keyvisual.over .kv-text{inset:0 0 auto 0;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end}
+.over.center .kv-text{inset:0;aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgb(0 0 0/.35)}
+.keyvisual.over.center .kv-text{inset:0 0 auto 0;aspect-ratio:16/10}
+@media(max-width:640px){.kv-media,.keyvisual.over img,.keyvisual.over video{aspect-ratio:4/5}.keyvisual.over .kv-text,.keyvisual.over.center .kv-text{aspect-ratio:4/5}}
