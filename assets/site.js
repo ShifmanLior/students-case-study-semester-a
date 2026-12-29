@@ -11,6 +11,7 @@
   };
   document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=window.art(e.dataset.art,+e.dataset.n));
 
+  document.querySelectorAll('.chart').forEach(c=>c.querySelectorAll('[data-v]').forEach(b=>b.style.setProperty('--h',(b.dataset.v/c.dataset.max*78)+'%')));
   const zoomable=document.querySelectorAll('.shot img');
   if(zoomable.length){
     const d=document.createElement('dialog');d.className='zoom';d.setAttribute('aria-label','Enlarged image');

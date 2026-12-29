@@ -7,121 +7,85 @@
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<div class="top"><div class="wrap"><a href="../../index.html">← All projects</a><span class="sample">Course sample · instructor’s own work</span></div></div>
+<div class="top"><div class="wrap"><a href="../../index.html">← All projects</a><span class="sample">Course sample · instructor’s own work</span><img src="../../assets/school-logo.png" alt="School of Design, University of Haifa" width="500" height="92"></div></div>
 
 <header class="hero"><div class="wrap">
-  <div class="kicker">Diagnostic Robotics · Patient symptom selection</div>
+  <div class="kicker">Diagnostic Robotics · 2020–2021</div>
   <h1>Conveying the right information to doctors</h1>
-  <p class="lede">Helping patients in the emergency room and home care pick the right symptom, so the medical summary their doctor reads is accurate.</p>
+  <p class="lede">A new first step that helps patients pick the right symptom.</p>
+</div>
+<div class="wrap"><div class="stageset"><div class="phones"><figure class="shot"><img src="img/d-premenu.webp" alt="Pre-menu asking what brings the patient here"></figure><figure class="shot"><img src="img/d-injury.webp" alt="List of injury types with Fall injury selected"></figure><figure class="shot"><img src="img/b-results.webp" alt="Symptom search results with explanations"></figure></div></div>
   <dl class="meta">
     <div><dt>Product design</dt><dd>Lior Shifman, with Shani Brusilovsky, Head of Design</dd></div>
     <div><dt>Partners</dt><dd>MDs from the medical team; Janna Tenenbaum-Katan and Orad Weisberg, product</dd></div>
-    <div><dt>Year</dt><dd>2020–2021</dd></div>
     <div><dt>Result</dt><dd>20% better symptom match in the clinical trial</dd></div>
   </dl>
-  <div class="stageset"><figure class="shot"><img src="img/screens.webp" alt="The new pre-menu on mobile, tablet and desktop"></figure></div>
-</div></header>
-
-<section id="brief"><div class="wrap">
-  <div class="head"><div class="stage"><b>1</b>Brief</div><h2>Doctors were reading summaries built on the wrong symptom.</h2></div>
+</div>
+</header>
+<section id="background"><div class="wrap">
+  <div class="head"><div class="stage"><b>1</b>Background</div><h2>The patient picks a symptom. The doctor reads what follows.</h2></div>
   <div class="body"><div class="col">
-    <div class="cols">
-      <div><h3>The product</h3><p>Patients fill in a medical questionnaire. The system turns it into a medical summary that doctors read before treatment, in emergency departments and home care.</p></div>
-      <div><h3>The problem</h3><p>The summary’s accuracy score was low. Research traced it mainly to patients selecting incorrect symptoms, which leads to the wrong questionnaire.</p></div>
-      <div><h3>The business stake</h3><p>Inaccurate summaries disqualify the product itself, and lead to wrong machine learning, the company’s main objective.</p></div>
-      <div><h3>Scope and limits</h3><p>Improve the existing symptom selection rather than invent a new interface. Early test phase with limited data, no interviews abroad and no recording, for medical privacy.</p></div>
-    </div>
+<div class="cols">
+<div><h3>The product</h3><p>A medical questionnaire that the system turns into a summary doctors read before treatment, in emergency departments and home care.</p></div>
+<div><h3>The stake</h3><p>Inaccurate summaries disqualify the product, and feed wrong data into machine learning, the company’s main objective.</p></div>
+<div><h3>Scope and limits</h3><p>Improve the existing symptom selection, not invent a new interface. Early test phase, limited data, no recording for medical privacy.</p></div>
+</div>
+<figure class="shot"><img src="img/flow.webp" alt="Patient questionnaire screens leading to the doctor’s medical summary"><figcaption>From the patient’s answers to the doctor’s summary</figcaption></figure>
   </div></div>
 </div></section>
-
-<section id="assumptions"><div class="wrap">
-  <div class="head"><div class="stage"><b>2</b>Assumptions &amp; JTBD</div><h2>Five assumptions about why people choose the wrong symptom.</h2></div>
+<section id="problem"><div class="wrap">
+  <div class="head"><div class="stage"><b>2</b>The problem</div><h2>Doctors were reading summaries built on the wrong symptom.</h2></div>
   <div class="body"><div class="col">
-    <ul class="rows">
-      <li><h3>Users will choose search more if they don’t see the body figure.</h3><span class="pill yes">Stood out in testing</span></li>
-      <li><h3>Symptoms with no specific body part should have no body-figure flow.</h3><span class="pill yes">Stood out in testing</span></li>
-      <li><h3>A search-only flow will get better results.</h3><span class="pill yes">Stood out in testing</span></li>
-      <li><h3>Preparation or explanations up front will help users get better results.</h3><span class="pill yes">Stood out in testing</span></li>
-      <li><h3>Separating trauma and mental symptoms will get better results.</h3><span class="pill yes">Stood out in testing</span></li>
-    </ul>
-    <p class="note">The original project did not write a job story.</p>
+<div class="ins"><article class=focus><h3>“I chose a symptom, but it is not accurate”</h3><p><s>Leg pain</s> → <b>Leg numbness</b></p></article><article><h3>“I really chose the wrong symptom”</h3><p><s>Arm injury</s> → <b>Fall</b></p></article><article><h3>“I need a general consult and have no specific symptom”</h3><p><b>Bad lab tests</b></p></article><article><h3>“I can’t find my symptom”</h3><p><s>Arm pain</s> → <b>Covid 19</b></p></article></div>
+<p class="note">Four kinds of mismatch. I focused on the first.</p>
+<div><h3>Assumptions to test</h3><ol class="list"><li>Users will choose search more if they don’t see the body figure.</li><li>Symptoms with no specific body part should have no body-figure flow.</li><li>A search-only flow will get better results.</li><li>Preparation or explanations up front will help users get better results.</li><li>Separating trauma and mental symptoms will get better results.</li></ol></div>
+<p class="note">The original project did not write a job story.</p>
   </div></div>
 </div></section>
-
 <section id="research"><div class="wrap">
-  <div class="head"><div class="stage"><b>3</b>Research &amp; insights</div><h2>Patients and doctors don’t describe the same problem.</h2></div>
+  <div class="head"><div class="stage"><b>3</b>Research</div><h2>Patients and doctors don’t describe the same problem.</h2></div>
   <div class="body"><div class="col">
-    <div class="cols">
-      <div><h3>In the emergency room</h3><p>User research in Rambam Hospital’s clinical trial, comparing the system with face-to-face triage.</p></div>
-      <div><h3>Wrong summaries</h3><p>Reviewed incorrect medical summaries with the medical team to find symptom selection problems.</p></div>
-      <div><h3>The medical team’s view</h3><p>Talked with the doctors who write the questionnaires about why they ask each question.</p></div>
-      <div><h3>User testing</h3><p>Different users chose symptoms on the existing interface, and selection problems were mapped.</p></div>
-    </div>
-    <figure class="shot"><img src="img/er.webp" alt="Research visits in the emergency department"><figcaption>Research in the emergency department, Rambam Hospital</figcaption></figure>
-    <figure class="shot"><img src="img/groups.webp" alt="Four groups of mismatched symptom selections with an example of each"><figcaption>“Indirect match” and “no match” cases fell into four groups. I focused on “I chose a symptom, but it is not accurate”.</figcaption></figure>
-    <div class="ins">
-      <article><h3>Loudest isn’t most relevant</h3><p>Patients talk about their most significant pain, even one they have had for years and that did not bring them to the ER.</p></article>
-      <article><h3>Close terms get confused</h3><p>Patients did not see the difference between, for example, <b>arm injury</b> and <b>arm pain</b>.</p></article>
-      <article><h3>Cause matters to doctors</h3><p>For injuries doctors ask situation questions, such as ruling out a concussion after a headache caused by a blow.</p></article>
-      <article><h3>The figure takes over</h3><p>A patient unsure which body part matched “high blood pressure” did not think of the search field. The body figure is very dominant.</p></article>
-    </div>
-    <p><a class="btn" href="https://vimeo.com/651240163" target="_blank" rel="noopener">Watch the user test</a></p>
+<div class="cols">
+<div><h3>Emergency room</h3><p>Research in Rambam Hospital’s clinical trial, against face-to-face triage.</p></div>
+<div><h3>Wrong summaries</h3><p>Reviewed incorrect summaries with the medical team.</p></div>
+<div><h3>Doctors</h3><p>Why they ask each question in the questionnaire.</p></div>
+<div><h3>User testing</h3><p>Users chose symptoms on the existing interface.</p></div>
+</div>
+<figure class="shot"><img src="img/er.webp" alt="Research visits in the emergency department"><figcaption>Emergency department, Rambam Hospital</figcaption></figure>
+<div class="ins">
+<article><h3>Loudest isn’t most relevant</h3><p>Patients describe their biggest pain, even an old one that did not bring them in.</p></article>
+<article><h3>Close terms get confused</h3><p>Patients saw no difference between <b>arm injury</b> and <b>arm pain</b>.</p></article>
+<article><h3>Cause matters to doctors</h3><p>After an injury they need the situation, for example to rule out a concussion.</p></article>
+<article><h3>The figure takes over</h3><p>One patient with high blood pressure hunted for a body part and never thought of search.</p></article>
+</div>
+<p><a class="btn" href="https://vimeo.com/651240163" target="_blank" rel="noopener">Watch the user test</a></p>
   </div></div>
 </div></section>
-
-<section id="flow"><div class="wrap">
-  <div class="head"><div class="stage"><b>4</b>Journey &amp; flow</div><h2>One wrong tap early on changes everything the doctor reads.</h2></div>
-  <div class="body"><div class="col">
-    <figure class="shot"><img src="img/flow.webp" alt="Patient questionnaire screens leading to the doctor's medical summary"><figcaption>The product’s high-level flow</figcaption></figure>
-    <div>
-      <div class="path"><span>Happy path</span><ol class="steps"><li>Demographic questions</li><li>Choose symptom</li><li>Medical questionnaire</li><li>ML processing</li><li>Doctor reads summary</li></ol></div>
-      <div class="path"><span>Where it breaks</span><ol class="steps"><li>Wants advice on a second vaccine dose, has shoulder pain</li><li class="warn">Picks shoulder injury and arm weakness</li><li class="warn">Wrong questionnaire, misleading summary</li></ol></div>
-      <div class="path"><span>New injury path</span><ol class="steps"><li>Pre-menu</li><li class="fix">“An injury”</li><li class="fix">Injury type: fall</li><li>Questionnaire rules out concussion</li></ol></div>
-    </div>
-    <p class="note">The original project did not map a separate error-recovery path. The work aimed to prevent the wrong selection.</p>
-  </div></div>
-</div></section>
-
-<section id="ideation"><div class="wrap">
-  <div class="head"><div class="stage"><b>5</b>Ideation</div><h2>Four ways to start choosing a symptom, tested against each other.</h2></div>
-  <div class="body"><div class="col">
-    <div class="grid2">
-      <figure class="shot"><img src="img/current.webp" alt="Current flow with search and body figure on one screen"><figcaption><b>1. Current.</b> Search and body figure on one screen. The benchmark.</figcaption></figure>
-      <figure class="shot"><img src="img/search.webp" alt="Search-only flow"><figcaption><b>2. Search only.</b> Is the body figure misleading?</figcaption></figure>
-      <figure class="shot"><img src="img/sob.webp" alt="A choice screen leading to search or body menu"><figcaption><b>3. Search or body.</b> Explain both options before showing either.</figcaption></figure>
-      <figure class="shot"><img src="img/premenu.webp" alt="Pre-menu leading to symptoms, injury types or mental conditions"><figcaption><b>4. Pre-menu.</b> Injuries and mental conditions get their own screens.</figcaption></figure>
-    </div>
-    <p>With the medical staff we wrote ten symptom cases, split users into four groups and showed each group one design.</p>
-    <figure class="shot"><img src="img/cases.webp" alt="Spreadsheet of test cases given to testers"><figcaption>The test cases</figcaption></figure>
-    <div class="grid2">
-      <figure class="shot"><img src="img/g1.webp" alt="Chart: search use rose from about 14 to 30 selections with Search or body"><figcaption>“Search or body” significantly increased the use of search.</figcaption></figure>
-      <figure class="shot"><img src="img/g2.webp" alt="Chart: only the pre-menu design led testers to select Fall"><figcaption>After a fall from a ladder, only the pre-menu led people to “Fall”, the symptom doctors need.</figcaption></figure>
-    </div>
-    <p><a class="btn" href="https://vimeo.com/650095592" target="_blank" rel="noopener">Watch the comparison test</a></p>
-    <p class="note">Crazy 8 sketches were not part of this project.</p>
-  </div></div>
-</div></section>
-
 <section id="design"><div class="wrap">
-  <div class="head"><div class="stage"><b>6</b>Final design</div><h2>A short question first: what brings you here?</h2></div>
+  <div class="head"><div class="stage"><b>4</b>Designs</div><h2>Four ways to start. One short question won.</h2></div>
   <div class="body"><div class="col">
-    <figure class="shot"><img src="img/screens.webp" alt="The pre-menu on mobile, tablet and desktop"><figcaption>Three starting points: symptom appearance, an injury, or a mental condition</figcaption></figure>
-    <ul class="comp">
-      <li><b>Choice card</b>Icon, title and a short explanation with examples.</li>
-      <li><b>Single-select list</b>Injury and mental-condition types, one answer each.</li>
-      <li><b>Progress and navigation</b>Step indicator, back and next, kept from the existing interface.</li>
-    </ul>
+<div class="option"><div><h3>1. Current</h3><p>Search and body figure on one screen. The benchmark.</p></div><div class="phones"><figure class="shot"><img src="img/a-body.webp" alt="Current screen with search and body figure"></figure><figure class="shot"><img src="img/a-face.webp" alt="Selecting a face part"></figure><figure class="shot"><img src="img/a-list.webp" alt="List of head symptoms"></figure></div></div>
+<div class="option"><div><h3>2. Search only</h3><p>Is the body figure misleading?</p></div><div class="phones"><figure class="shot"><img src="img/b-before.webp" alt="Search before typing"></figure><figure class="shot"><img src="img/b-suggest.webp" alt="Search suggestions"></figure><figure class="shot"><img src="img/b-results.webp" alt="Search results"></figure></div></div>
+<div class="option"><div><h3>3. Search or body</h3><p>Explain both options before showing either.</p></div><div class="phones"><figure class="shot"><img src="img/c-choice.webp" alt="Choice between search and body part"></figure><figure class="shot"><img src="img/c-search.webp" alt="Search screen"></figure><figure class="shot"><img src="img/c-body.webp" alt="Body figure"></figure></div></div>
+<div class="option"><div><h3>4. Pre-menu · chosen</h3><p>Injuries and mental conditions get their own path.</p></div><div class="phones"><figure class="shot"><img src="img/d-premenu.webp" alt="Pre-menu with three choices"></figure><figure class="shot"><img src="img/d-injury.webp" alt="Injury type list"></figure></div></div>
+<div><h3>Journey</h3>
+<div class="path"><span>Happy path</span><ol class="steps"><li>Demographic questions</li><li>Choose symptom</li><li>Medical questionnaire</li><li>Doctor reads summary</li></ol></div>
+<div class="path"><span>Where it broke</span><ol class="steps"><li>Vaccine question, has shoulder pain</li><li class="warn">Picks shoulder injury</li><li class="warn">Wrong questionnaire</li></ol></div>
+<div class="path"><span>New injury path</span><ol class="steps"><li>Pre-menu</li><li class="fix">An injury</li><li class="fix">Fall</li><li>Concussion ruled out</li></ol></div>
+</div>
+<div class="stageset light"><figure class="shot"><img src="img/desktop.webp" alt="Pre-menu on desktop"><figcaption>Desktop</figcaption></figure><figure class="shot"><img src="img/tablet.webp" alt="Pre-menu on tablet"><figcaption>Tablet</figcaption></figure></div>
+<p class="note">No Crazy 8 and no separate error-recovery path: the work aimed to prevent the wrong selection.</p>
   </div></div>
 </div></section>
-
-<section id="success"><div class="wrap">
-  <div class="head"><div class="stage"><b>7</b>Measuring success</div><h2>The pre-menu went into the clinical trial.</h2></div>
+<section id="testing" class="dark"><div class="wrap">
+  <div class="head"><div class="stage"><b>5</b>Testing</div><h2>Four groups, ten cases, one design each.</h2></div>
   <div class="body"><div class="col">
-    <div class="results">
-      <div><strong>+20%</strong>Improvement in symptom match in the clinical trial</div>
-      <div><strong>−21%</strong>Injury cases scored as “indirect match”</div>
-    </div>
-    <p>“Indirect match” selections went down overall. “No match” selections went up with no explanation found, which needed further investigation.</p>
+<div class="grid2"><div><h3>More people used search</h3><div class="chart" data-max="32" role="img" aria-label="Selections by mechanism: current, search about 14 and body about 25; search or body, search about 30 and body about 10"><div><div class="bars"><span class=on data-v="14"><i>Search</i><b>≈14</b></span><span data-v="25"><i>Body</i><b>≈25</b></span></div><p>Current</p></div><div><div class="bars"><span class=on data-v="30"><i>Search</i><b>≈30</b></span><span data-v="10"><i>Body</i><b>≈10</b></span></div><p>Search or body</p></div></div></div><div><h3>Only the pre-menu led to “Fall”</h3><div class="chart" data-max="4" role="img" aria-label="Selections after a fall from a ladder. Only the pre-menu led people to Fall, three of four"><div><div class="bars"><span data-v="3"><i>Arm injury</i><b>3</b></span><span data-v="1"><i>Arm pain</i><b>1</b></span></div><p>Current</p></div><div><div class="bars"><span data-v="4"><i>Arm injury</i><b>4</b></span></div><p>Search only</p></div><div><div class="bars"><span data-v="4"><i>Arm pain</i><b>4</b></span></div><p>Search or body</p></div><div><div class="bars"><span data-v="1"><i>Arm pain</i><b>1</b></span><span class=on data-v="3"><i>Fall</i><b>3</b></span></div><p>Pre-menu</p></div></div></div></div>
+<figure class="shot"><img src="img/cases.webp" alt="Spreadsheet of test cases given to testers"><figcaption>The test cases, written with the medical staff</figcaption></figure>
+<h3>In the clinical trial</h3>
+<div class="results"><div><strong>+20%</strong>Symptom match</div><div><strong>−21%</strong>Injury cases scored as “indirect match”</div></div>
+<p>“No match” selections went up, with no explanation found. It needed further investigation.</p>
+<p><a class="btn" href="https://vimeo.com/650095592" target="_blank" rel="noopener">Watch the comparison test</a></p>
   </div></div>
 </div></section>
 

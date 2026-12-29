@@ -4,7 +4,7 @@ Static site, no dependencies. Open `index.html`, or serve the folder.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: browse by product or student, index or grid, search |
+| `index.html` | Home: project grid, sorted by product or by student |
 | `projects/<slug>/` | One case study per project |
 | `projects/diagnostic-robotics-triage/` | Sample, from the instructor's portfolio |
 | `assets/` | The one shared design (CSS, JS, fonts) |

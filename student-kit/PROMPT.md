@@ -11,19 +11,20 @@
 
 You are filling in my course case study page. My name(s): ______. Product I designed for: ______. My feature's name: ______.
 
-Attached are the course template (HTML), my own content, and my images. Produce my page by replacing the placeholders in the template.
+Put my three strongest final screens at the top. Attached are the course template (HTML), my own content, and my images. Produce my page by replacing the placeholders in the template.
 
 **Design: do not change it.**
 - Return the complete HTML file, built on the template.
-- Keep the section order, headings "1 Brief" to "8 What I learned", tags and class names. No CSS, `style` attributes, new classes, scripts, fonts, colours, icons, emoji or logos.
-- You may only repeat or delete existing blocks (an assumption, insight, step, figure, metric) to match what I really have. Section 8 is optional.
+- Keep the section order, headings "1 Background", "2 The problem", "3 Research", "4 Designs", "5 Testing" and the optional "6 What I learned", tags and class names. No CSS, `style` attributes, new classes, scripts, fonts, colours, icons, emoji or logos.
+- You may only repeat or delete existing blocks (an assumption, insight, step, figure, screen, metric) to match what I really have. Section 6 is optional.
 - Navigation stays as it is: only "All projects".
+- Keep it short: a one-line headline per section, at most two sentences per block. Let the images carry it.
 - This is a case study, not a product landing page: no slogans, marketing copy or calls to action, and no product branding outside my screenshots.
 
 **Content: only what I gave you.**
 - Never invent or embellish research, interviews, participants, quotes, numbers, dates, assumptions, results or lessons. No plausible-sounding filler.
 - A target is not a result. Label metrics "target" unless I say I measured them.
-- If something a section needs is missing, do not fill it. First ask me all your questions in one list. If I don't have it, remove that block, or if the whole section (1–7) is empty, keep its heading with `<p class="note">Not part of this project.</p>`.
+- If something a section needs is missing, do not fill it. First ask me all your questions in one list. If I don't have it, remove that block, or if the whole section (1–5) is empty, keep its heading with `<p class="note">Not part of this project.</p>`.
 - You may tighten, translate into plain English and shorten my writing without changing its meaning. Short sentences, first person ("I" or "we").
 - Do not edit, redraw, generate or mock up screenshots. Use only the files I attached.
 

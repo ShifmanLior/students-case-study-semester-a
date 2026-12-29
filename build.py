@@ -10,8 +10,7 @@ data = json.loads((root / "data/projects.json").read_text(encoding="utf-8"))
     "window.SHOWCASE=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 MARK = "<!-- placeholder -->"
-STAGES = ["Brief", "Assumptions &amp; JTBD", "Research &amp; insights", "Journey &amp; flow",
-          "Ideation", "Final design", "Measuring success"]
+STAGES = ["Background", "The problem", "Research", "Designs", "Testing"]
 for n, p in enumerate(data["projects"]):
     page = root / "projects" / p["slug"] / "index.html"
     if page.exists() and MARK not in page.read_text(encoding="utf-8"):
@@ -30,7 +29,7 @@ for n, p in enumerate(data["projects"]):
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<div class="top"><div class="wrap"><a href="../../index.html">← All projects</a><span>{data["course"]} · {data["term"]}</span></div></div>
+<div class="top"><div class="wrap"><a href="../../index.html">← All projects</a><span>{data["course"]} · {data["term"]}</span><img src="../../assets/school-logo.png" alt="School of Design, University of Haifa" width="500" height="92"></div></div>
 <header class="hero"><div class="wrap">
   <div class="grid2">
     <div>
