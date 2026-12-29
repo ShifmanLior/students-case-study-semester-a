@@ -28,7 +28,7 @@ def cols(*titles):
 
 
 def slot(title, kind="wide"):
-    return f'<figure><div class="slot {kind}"><b>{title}</b></div><figcaption>{L1}</figcaption></figure>'
+    return f'<figure><div class="slot {kind}"><b>{title}</b><span>{L1}</span></div><figcaption>{L1}</figcaption></figure>'
 
 
 def phones(*titles):
