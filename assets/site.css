@@ -291,3 +291,7 @@ code{font-size:13px}
 .case>.pros{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
 .case .shot{background:var(--soft);padding:32px 18%}
 @media(max-width:640px){.cases{grid-template-columns:minmax(0,1fr)}}
+/* headings use the full width, and when they must wrap, the lines are balanced */
+h1,.head h2,.hero h1,.kv-title{max-width:none;text-wrap:balance}
+h2,h3{text-wrap:balance}
+p,figcaption,li{text-wrap:pretty}
