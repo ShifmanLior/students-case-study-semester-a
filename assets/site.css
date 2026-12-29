@@ -163,3 +163,10 @@ dialog.zoom img{width:100%;height:100%;object-fit:contain;cursor:zoom-out;paddin
 }
 /* black on black needs another cue than colour */
 .sample,.kicker{font-weight:600}
+
+/* image slot on the page guide */
+.slot{border:2px dashed var(--faint);border-radius:16px;background:var(--soft);color:var(--ink);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:20px;min-height:100%}
+.slot span{color:var(--mute);font-size:14.5px;max-width:30ch}
+.slot.phone{aspect-ratio:9/16;min-height:0}
+.slot.wide{min-height:clamp(220px,36vw,460px)}
+.work .art .slot{width:100%;height:100%;border-radius:0;font-size:22px}
