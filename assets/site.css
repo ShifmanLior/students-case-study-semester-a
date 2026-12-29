@@ -222,11 +222,6 @@ figcaption{font-size:14px;line-height:1.5}
 /* ---------- grid: every block on the same columns, 24px gutter, work in the middle ---------- */
 .col>*+*,.col .option+.option{margin-top:64px}
 .col>.brief{margin-top:0}
-.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.brief>div{background:var(--soft);padding:24px}
-.brief h4{margin:0 0 8px;font-size:14px;font-weight:500}
-.brief ul{list-style:none;margin:0;padding:0;font-size:15px}
-.brief li{padding:8px 0;border-top:1px solid var(--line)}
 .col>div:has(>h3),.col>.option{border-top:1px solid var(--ink);padding-top:16px}
 .col>div>h3:first-child{margin-bottom:24px}
 .cols,.ins,.results,.meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -275,3 +270,5 @@ code{font-size:13px}
 /* the enlarged-image window sits above the page, so it keeps the normal cursor */
 .has-cursor dialog.zoom,.has-cursor dialog.zoom *{cursor:zoom-out!important}
 @media(prefers-reduced-motion:reduce){.cursor{transition:none}}
+
+.brief,.col>.brief{display:block;max-width:66ch;margin:0;font-size:19px;line-height:1.55;color:var(--mute)}

@@ -10,7 +10,7 @@ for p in data["projects"]:
     key = "".join(ch for ch in p["product"].lower() if ch.isalnum())
     p["logo"] = next((f"assets/logos/{key}{e}" for e in (".svg", ".png") if (root / f"assets/logos/{key}{e}").exists()), "")
 for p in data["projects"]:
-    # one key visual per project, used on the home page and at the top of its page
+    # the home page visual; the project page has its own, img/hero.*
     if not p["cover"]:
         p["cover"] = next((f"img/cover.{e}" for e in ("mp4", "webp", "gif", "png", "jpg", "svg")
                            if (root / "projects" / p["slug"] / f"img/cover.{e}").exists()), "")
@@ -36,6 +36,8 @@ def phones(*titles):
 
 
 def block(title, inner):
+    if inner.startswith(("<figure", '<div class="phones">')):
+        inner = f"<p>{L2}</p>" + inner
     return f"<div><h3>{title}</h3>{inner}</div>"
 
 
@@ -45,13 +47,11 @@ def option(title):
             f'{phones("Wireframe", "Wireframe")}<div class="pros">{pros}</div></div>')
 
 
-BRIEF = {'background': (['The product, and who uses it', 'The user and the situation', 'What you did: methods, how many people', 'The main insights'], ['Screenshots of the product today', 'Photos from interviews or observation', 'Video clips of people using the product', 'Charts from data or a survey', 'Current flow, screen map, affinity map']), 'problem': (['The problem in one or two sentences', 'Where and when it happens', 'Other problems found, and their priority', 'Assumptions and Jobs To Be Done'], ['Annotated screenshots', 'Journey map with the pain points', 'Priority matrix', 'Quotes, app reviews, charts', 'Video of the moment it fails']), 'design': (['Each option and its goal', 'Key design decisions', 'Advantages and disadvantages', 'Why you chose this direction'], ['Sketches, Crazy 8, wireframes', 'Flow and screen diagrams', 'Mockups and components', 'Animations of transitions and behaviour', 'Prototype video']), 'testing': (['Who tested, and which tasks', 'What happened', 'What you changed', 'Success and failure measures'], ['Photos or video of test sessions', 'Before and after screens', 'Animation of the fix', 'Results charts and tables'])}
+BRIEF = {'background': 'This part can explain the product and who uses it, the user and the situation, what you did and with how many people, and the main insights. It can show screenshots of the product today, photos from interviews or observation, video of people using it, charts, the current flow, a screen map or an affinity map.', 'problem': 'This part can explain the problem in one or two sentences, where and when it happens, other problems you found and their priority, your assumptions and Jobs To Be Done. It can show annotated screenshots, a journey map with the pain points, a priority matrix, quotes and app reviews, charts, or video of the moment it fails.', 'design': 'This part can explain each option and its goal, the key design decisions, advantages and disadvantages, and why you chose this direction. It can show sketches, Crazy 8, wireframes, flow and screen diagrams, mockups and components, animations of transitions and behaviour, or a prototype video.', 'testing': 'This part can explain who tested and which tasks, what happened, what you changed, and how you measure success and failure. It can show photos or video of the test sessions, screens before and after, an animation of the fix, or charts of the results.'}
 
 
 def brief(k):
-    cols = "".join(f"<div><h4>{t}</h4><ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>"
-                   for t, items in zip(("Text", "Visuals"), BRIEF[k]))
-    return f'<aside class="brief" aria-label="What can go in this part">{cols}</aside>'
+    return f'<p class="brief">{BRIEF[k]}</p>'
 
 
 def section(n, ident, name, *blocks):
@@ -95,9 +95,10 @@ for p in data["projects"]:
     product = html.escape(p["product"])
     screens = phones("Key screen", "Second screen", "Third screen")
     page.parent.mkdir(parents=True, exist_ok=True)
-    src = html.escape(p["cover"])
+    src = next((f"img/hero.{e}" for e in ("mp4", "webp", "gif", "png", "jpg", "svg")
+                if (page.parent / f"img/hero.{e}").exists()), "")
     if not src:
-        media = '<div class="slot video-slot"><b>Key visual: image, video or animation</b></div>'
+        media = '<div class="slot video-slot"><b>Project visual: image, video or animation</b></div>'
     elif src.endswith((".mp4", ".webm")):
         media = f'<video src="{src}" autoplay muted loop playsinline></video>'
     else:
