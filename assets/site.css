@@ -1,5 +1,4 @@
 /* Shared design for the whole showcase. Student pages use these classes and never edit this file. */
-@font-face{font-family:Roboto;src:url(fonts/roboto-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/roboto-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/roboto-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/roboto-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -337,19 +336,4 @@ p,figcaption,li{text-wrap:pretty}
 @media(max-width:640px){.ttl{flex-wrap:wrap}.seg{margin-left:auto}}
 /* back link: a black triangle pointing left */
 .tri{display:inline-block;width:0;height:0;border-block:6px solid transparent;border-right:10px solid var(--ink);margin-right:10px}
-
-/* ---------- light and quiet: 300 for large type, 400 for text, 500 only for small labels ---------- */
-h1,.hero h1,.ttl h1,.head h2,.kv-title,.results strong{font-weight:300}
-.hero h1,.ttl h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.012em;line-height:1.08}
-.head h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.008em}
-.lede,.lead,.intro p,.brief,.col>.brief,.job,.quote p{font-weight:300}
-.work h2{font-weight:400}
-.job b{font-weight:400}
-/* finer lines and markers */
-.col>div:has(>h3),.col>.option,.ins article,.hero .meta{border-top-color:var(--line)}
-.stage b{background:none;color:var(--ink);border:1px solid var(--ink);border-radius:50%;width:32px;height:32px;font-weight:400;font-size:14px}
-.stage{font-weight:400;letter-spacing:.02em}
-.seg button{border-width:1px}
-.slot b{font-weight:400;color:var(--mute)}
-.slider-nav button{border-color:var(--line);border-radius:50%;font-weight:300}
 .ttl{padding-bottom:24px}.ttl h1{margin:0}
