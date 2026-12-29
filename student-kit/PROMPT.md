@@ -18,7 +18,8 @@ Put my three strongest final screens at the top. Attached are the course templat
 - Keep the section order, headings "1 Background", "2 The problem", "3 Research", "4 Designs", "5 Testing" and the optional "6 What I learned", tags and class names. No CSS, `style` attributes, new classes, scripts, fonts, colours, icons, emoji or logos.
 - You may only repeat or delete existing blocks (an assumption, insight, step, figure, screen, metric) to match what I really have. Section 6 is optional.
 - Navigation stays as it is: only "All projects".
-- Keep it short: a one-line headline per section, at most two sentences per block. Let the images carry it.
+- **Writing style: explain the project, plainly and schematically.** Headlines say what the section contains ("Research methods and findings"), in plain words. No slogans, punchlines, wordplay, taglines or dramatic short phrases. Each block answers one question (what, who, why, how, what happened) in at most two sentences.
+- Visuals are welcome in every section. Where one of my images explains better than text (screenshot, diagram, sketch, photo, chart), use it, with a factual caption.
 - This is a case study, not a product landing page: no slogans, marketing copy or calls to action, and no product branding outside my screenshots.
 
 **Content: only what I gave you.**

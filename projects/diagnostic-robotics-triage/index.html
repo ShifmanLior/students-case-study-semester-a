@@ -12,7 +12,7 @@
 <header class="hero"><div class="wrap">
   <div class="kicker">Diagnostic Robotics · 2020–2021</div>
   <h1>Conveying the right information to doctors</h1>
-  <p class="lede">A new first step that helps patients pick the right symptom.</p>
+  <p class="lede">A redesign of symptom selection in a medical questionnaire, adding a pre-menu step.</p>
 </div>
 <div class="wrap"><div class="stageset"><div class="phones"><figure class="shot"><img src="img/d-premenu.webp" alt="Pre-menu asking what brings the patient here"></figure><figure class="shot"><img src="img/d-injury.webp" alt="List of injury types with Fall injury selected"></figure><figure class="shot"><img src="img/b-results.webp" alt="Symptom search results with explanations"></figure></div></div>
   <dl class="meta">
@@ -23,7 +23,7 @@
 </div>
 </header>
 <section id="background"><div class="wrap">
-  <div class="head"><div class="stage"><b>1</b>Background</div><h2>The patient picks a symptom. The doctor reads what follows.</h2></div>
+  <div class="head"><div class="stage"><b>1</b>Background</div><h2>Symptom selection in a medical questionnaire</h2></div>
   <div class="body"><div class="col">
 <div class="cols">
 <div><h3>The product</h3><p>A medical questionnaire that the system turns into a summary doctors read before treatment, in emergency departments and home care.</p></div>
@@ -34,7 +34,7 @@
   </div></div>
 </div></section>
 <section id="problem"><div class="wrap">
-  <div class="head"><div class="stage"><b>2</b>The problem</div><h2>Doctors were reading summaries built on the wrong symptom.</h2></div>
+  <div class="head"><div class="stage"><b>2</b>The problem</div><h2>Patients chose the wrong symptom, so the doctor’s summary was inaccurate</h2></div>
   <div class="body"><div class="col">
 <div class="ins"><article class=focus><h3>“I chose a symptom, but it is not accurate”</h3><p><s>Leg pain</s> → <b>Leg numbness</b></p></article><article><h3>“I really chose the wrong symptom”</h3><p><s>Arm injury</s> → <b>Fall</b></p></article><article><h3>“I need a general consult and have no specific symptom”</h3><p><b>Bad lab tests</b></p></article><article><h3>“I can’t find my symptom”</h3><p><s>Arm pain</s> → <b>Covid 19</b></p></article></div>
 <p class="note">Four kinds of mismatch. I focused on the first.</p>
@@ -43,7 +43,7 @@
   </div></div>
 </div></section>
 <section id="research"><div class="wrap">
-  <div class="head"><div class="stage"><b>3</b>Research</div><h2>Patients and doctors don’t describe the same problem.</h2></div>
+  <div class="head"><div class="stage"><b>3</b>Research</div><h2>Research methods and findings</h2></div>
   <div class="body"><div class="col">
 <div class="cols">
 <div><h3>Emergency room</h3><p>Research in Rambam Hospital’s clinical trial, against face-to-face triage.</p></div>
@@ -53,16 +53,16 @@
 </div>
 <figure class="shot"><img src="img/er.webp" alt="Research visits in the emergency department"><figcaption>Emergency department, Rambam Hospital</figcaption></figure>
 <div class="ins">
-<article><h3>Loudest isn’t most relevant</h3><p>Patients describe their biggest pain, even an old one that did not bring them in.</p></article>
-<article><h3>Close terms get confused</h3><p>Patients saw no difference between <b>arm injury</b> and <b>arm pain</b>.</p></article>
-<article><h3>Cause matters to doctors</h3><p>After an injury they need the situation, for example to rule out a concussion.</p></article>
-<article><h3>The figure takes over</h3><p>One patient with high blood pressure hunted for a body part and never thought of search.</p></article>
+<article><h3>Patients report their strongest pain</h3><p>Patients describe their biggest pain, even an old one that did not bring them in.</p></article>
+<article><h3>Similar terms are confused</h3><p>Patients saw no difference between <b>arm injury</b> and <b>arm pain</b>.</p></article>
+<article><h3>Doctors need the cause of an injury</h3><p>After an injury they need the situation, for example to rule out a concussion.</p></article>
+<article><h3>The body figure hides the search</h3><p>One patient with high blood pressure hunted for a body part and never thought of search.</p></article>
 </div>
 <p><a class="btn" href="https://vimeo.com/651240163" target="_blank" rel="noopener">Watch the user test</a></p>
   </div></div>
 </div></section>
 <section id="design"><div class="wrap">
-  <div class="head"><div class="stage"><b>4</b>Designs</div><h2>Four ways to start. One short question won.</h2></div>
+  <div class="head"><div class="stage"><b>4</b>Designs</div><h2>Four design options for choosing a symptom</h2></div>
   <div class="body"><div class="col">
 <div class="option"><div><h3>1. Current</h3><p>Search and body figure on one screen. The benchmark.</p></div><div class="phones"><figure class="shot"><img src="img/a-body.webp" alt="Current screen with search and body figure"></figure><figure class="shot"><img src="img/a-face.webp" alt="Selecting a face part"></figure><figure class="shot"><img src="img/a-list.webp" alt="List of head symptoms"></figure></div></div>
 <div class="option"><div><h3>2. Search only</h3><p>Is the body figure misleading?</p></div><div class="phones"><figure class="shot"><img src="img/b-before.webp" alt="Search before typing"></figure><figure class="shot"><img src="img/b-suggest.webp" alt="Search suggestions"></figure><figure class="shot"><img src="img/b-results.webp" alt="Search results"></figure></div></div>
@@ -78,9 +78,9 @@
   </div></div>
 </div></section>
 <section id="testing" class="dark"><div class="wrap">
-  <div class="head"><div class="stage"><b>5</b>Testing</div><h2>Four groups, ten cases, one design each.</h2></div>
+  <div class="head"><div class="stage"><b>5</b>Testing</div><h2>Comparison test and clinical trial results</h2></div>
   <div class="body"><div class="col">
-<div class="grid2"><div><h3>More people used search</h3><div class="chart" data-max="32" role="img" aria-label="Selections by mechanism: current, search about 14 and body about 25; search or body, search about 30 and body about 10"><div><div class="bars"><span class=on data-v="14"><i>Search</i><b>≈14</b></span><span data-v="25"><i>Body</i><b>≈25</b></span></div><p>Current</p></div><div><div class="bars"><span class=on data-v="30"><i>Search</i><b>≈30</b></span><span data-v="10"><i>Body</i><b>≈10</b></span></div><p>Search or body</p></div></div></div><div><h3>Only the pre-menu led to “Fall”</h3><div class="chart" data-max="4" role="img" aria-label="Selections after a fall from a ladder. Only the pre-menu led people to Fall, three of four"><div><div class="bars"><span data-v="3"><i>Arm injury</i><b>3</b></span><span data-v="1"><i>Arm pain</i><b>1</b></span></div><p>Current</p></div><div><div class="bars"><span data-v="4"><i>Arm injury</i><b>4</b></span></div><p>Search only</p></div><div><div class="bars"><span data-v="4"><i>Arm pain</i><b>4</b></span></div><p>Search or body</p></div><div><div class="bars"><span data-v="1"><i>Arm pain</i><b>1</b></span><span class=on data-v="3"><i>Fall</i><b>3</b></span></div><p>Pre-menu</p></div></div></div></div>
+<div class="grid2"><div><h3>Search use by design</h3><div class="chart" data-max="32" role="img" aria-label="Selections by mechanism: current, search about 14 and body about 25; search or body, search about 30 and body about 10"><div><div class="bars"><span class=on data-v="14"><i>Search</i><b>≈14</b></span><span data-v="25"><i>Body</i><b>≈25</b></span></div><p>Current</p></div><div><div class="bars"><span class=on data-v="30"><i>Search</i><b>≈30</b></span><span data-v="10"><i>Body</i><b>≈10</b></span></div><p>Search or body</p></div></div></div><div><h3>Selections after a fall from a ladder</h3><div class="chart" data-max="4" role="img" aria-label="Selections after a fall from a ladder. Only the pre-menu led people to Fall, three of four"><div><div class="bars"><span data-v="3"><i>Arm injury</i><b>3</b></span><span data-v="1"><i>Arm pain</i><b>1</b></span></div><p>Current</p></div><div><div class="bars"><span data-v="4"><i>Arm injury</i><b>4</b></span></div><p>Search only</p></div><div><div class="bars"><span data-v="4"><i>Arm pain</i><b>4</b></span></div><p>Search or body</p></div><div><div class="bars"><span data-v="1"><i>Arm pain</i><b>1</b></span><span class=on data-v="3"><i>Fall</i><b>3</b></span></div><p>Pre-menu</p></div></div></div></div>
 <figure class="shot"><img src="img/cases.webp" alt="Spreadsheet of test cases given to testers"><figcaption>The test cases, written with the medical staff</figcaption></figure>
 <h3>In the clinical trial</h3>
 <div class="results"><div><strong>+20%</strong>Symptom match</div><div><strong>−21%</strong>Injury cases scored as “indirect match”</div></div>
