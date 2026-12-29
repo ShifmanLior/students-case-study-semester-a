@@ -31,6 +31,17 @@
     document.documentElement.addEventListener('pointerleave',()=>document.documentElement.classList.remove('has-cursor'));
   }
 
+  // One item at a time, with left and right arrows (without scripts, all of them show)
+  document.querySelectorAll('.slider').forEach(s=>{
+    const slides=[...s.children];let n=0;
+    const nav=document.createElement('div');nav.className='slider-nav';
+    nav.innerHTML='<button type="button" aria-label="Previous">←</button><span aria-live="polite"></span><button type="button" aria-label="Next">→</button>';
+    const show=k=>{n=(k+slides.length)%slides.length;slides.forEach((e,i)=>e.hidden=i!==n);nav.children[1].textContent=(n+1)+' / '+slides.length};
+    nav.children[0].onclick=()=>show(n-1);nav.children[2].onclick=()=>show(n+1);
+    s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+    s.after(nav);show(0);
+  });
+
   const zoomable=document.querySelectorAll('.shot img');
   if(zoomable.length){
     const d=document.createElement('dialog');d.className='zoom';d.setAttribute('aria-label','Enlarged image');

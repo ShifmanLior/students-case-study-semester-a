@@ -307,3 +307,10 @@ p,figcaption,li{text-wrap:pretty}
 .pair .terms div{grid-template-columns:minmax(0,1fr);gap:4px}
 .pair .terms dd{grid-column:auto}
 @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.pair.flip>figure{order:0}}
+
+/* one item at a time with arrows */
+.slider>[hidden]{display:none}
+.slider-nav{display:flex;justify-content:center;align-items:center;gap:20px;font-size:15px}
+.col>.slider+.slider-nav{margin-top:24px}
+.slider-nav button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font:20px/1 Roboto,sans-serif;cursor:pointer}
+.slider-nav button:hover{background:var(--ink);color:var(--bg)}
