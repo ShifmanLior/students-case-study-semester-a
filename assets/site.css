@@ -254,9 +254,6 @@ figcaption{font-size:14px;line-height:1.5}
 .terms div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:16px 0;border-top:1px solid var(--line)}
 .terms dt{font-weight:500}
 .terms dd{grid-column:2/-1;margin:0}
-.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
-.table th,.table td{text-align:left;vertical-align:top;padding:14px 12px 14px 0;border-top:1px solid var(--line);font-weight:400}
-.table th{font-weight:500}
 code{font-size:13px}
 @media(max-width:640px){.two,.terms div{grid-template-columns:minmax(0,1fr);gap:4px}.terms dd{grid-column:auto}}
 .work .art img.logo{width:44%;height:44%;object-fit:contain;filter:grayscale(1)}
