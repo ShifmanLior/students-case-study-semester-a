@@ -15,7 +15,7 @@ Put my three strongest final screens at the top. Attached are the course templat
 
 **Design: do not change it.**
 - Return the complete HTML file, built on the template.
-- Keep the section order, headings "1 Background & research", "2 The problem", "3 Design", "4 Testing & measurement", tags and class names. No CSS, `style` attributes, new classes, scripts, fonts, colours, icons, emoji or logos.
+- Keep the section order, headings "1 Background & research", "2 The problem", "3 Solution", "4 Testing & measurement", tags and class names. No CSS, `style` attributes, new classes, scripts, fonts, colours, icons, emoji or logos.
 - You may only repeat or delete existing blocks (an assumption, insight, step, figure, screen, metric) to match what I really have. All four sections stay.
 - Navigation stays as it is: only "All projects".
 - **Writing style: research and explanation, not marketing.** Explain what the solution does and why it works; do not sell it. Headlines say what the section contains, in plain words. No slogans, punchlines or taglines. At most two or three sentences per block.
