@@ -141,7 +141,6 @@ for p in data["projects"]:
   <dl class="meta">
     <div><dt>Designed by</dt><dd>{names}</dd></div>
     <div><dt>For</dt><dd>Lorem ipsum</dd></div>
-    <div><dt>Platform</dt><dd>Lorem ipsum</dd></div>
   </dl>
 </div>
 </header>
