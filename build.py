@@ -131,7 +131,7 @@ for p in data["projects"]:
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<div class="top"><div class="wrap"><a href="../../index.html">← All projects</a><span>{data["course"]} · {data["term"]}</span><img src="../../assets/school-logo.png" alt="School of Design, University of Haifa" width="500" height="92"></div></div>
+<div class="top"><div class="wrap"><a href="../../index.html"><i class="tri" aria-hidden="true"></i>All projects</a><span>{data["course"]} · {data["term"]}</span><img src="../../assets/school-logo.png" alt="School of Design, University of Haifa" width="500" height="92"></div></div>
 <header class="hero"><div class="wrap">
   <div class="kicker">A new feature for {product}</div>
   <h1>Feature name</h1>
@@ -145,7 +145,7 @@ for p in data["projects"]:
   </dl>
 </div>
 </header>
-{BODY}<footer><div class="wrap"><a href="../../index.html">← All projects</a><span>{names}</span></div></footer>
+{BODY}<footer><div class="wrap"><a href="../../index.html"><i class="tri" aria-hidden="true"></i>All projects</a><span>{names}</span></div></footer>
 <script src="../../assets/site.js"></script>
 </body>
 </html>
