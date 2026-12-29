@@ -348,3 +348,10 @@ p,figcaption,li{text-wrap:pretty}
 
 /* cards without a page do not react to the pointer */
 div.work:hover .art img,div.work:hover .art svg{scale:1}
+
+/* big edge-to-edge visual, one at the top of each part */
+body{overflow-x:clip}
+figure.big{width:100vw;margin-inline:calc(50% - 50vw);max-width:none}
+figure.big>img,figure.big>video,figure.big>.slot{display:block;width:100%;aspect-ratio:16/9;max-height:88vh;min-height:0;object-fit:cover}
+figure.big>.slot{display:flex}
+figure.big figcaption{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var(--pad)))}
