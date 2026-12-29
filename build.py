@@ -40,9 +40,11 @@ def block(title, inner):
 
 
 def option(title):
-    pros = "".join(f"<div><h4>{t}</h4><ul><li>{L1}</li><li>{L1}</li></ul></div>" for t in ("Advantages", "Disadvantages"))
+    """Each case is its own block: the visual, then directly under it what works and what does not."""
+    pros = "".join(f"<div><h4>{t}</h4><ul><li>{L1}</li></ul></div>" for t in ("What works", "What does not"))
+    case = f'<div class="case">{slot("Screen or wireframe", "phone")}<div class="pros">{pros}</div></div>'
     return (f'<div class="option"><div><h3>{title}</h3><p>{L1}</p></div>'
-            f'{phones("Wireframe", "Wireframe")}<div class="pros">{pros}</div></div>')
+            f'<div class="cases">{case}{case}</div></div>')
 
 
 def section(n, ident, name, *blocks):

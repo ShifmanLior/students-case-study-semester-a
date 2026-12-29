@@ -285,3 +285,9 @@ code{font-size:13px}
 .over.center .kv-text{inset:0;aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgb(0 0 0/.35)}
 .keyvisual.over.center .kv-text{inset:0 0 auto 0;aspect-ratio:16/10}
 @media(max-width:640px){.kv-media,.keyvisual.over img,.keyvisual.over video{aspect-ratio:4/5}.keyvisual.over .kv-text,.keyvisual.over.center .kv-text{aspect-ratio:4/5}}
+
+/* each case in an option: the visual, and under it what works and what does not */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px;align-items:start}
+.case>.pros{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
+.case .shot{background:var(--soft);padding:32px 18%}
+@media(max-width:640px){.cases{grid-template-columns:minmax(0,1fr)}}

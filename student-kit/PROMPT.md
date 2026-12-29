@@ -23,7 +23,7 @@ Put my three strongest final screens at the top. Attached are the course templat
 - What goes where:
   1. Background & research: the product, the user, what we did; the current product (screens, flow) with explanation; research methods, videos, data, charts, insights. Everything needed to understand the world of the product.
   2. The problem: the problems found and the main one; priority and why; evidence of the problem and of the need (usage, user videos, data); assumptions; job to be done.
-  3. Design: sketches and options, each with its goal, key points, advantages and disadvantages; comparison and evidence; journeys, mockup video, behaviours, screen map, final screens.
+  3. Design: sketches and options, each with its goal; every case (screen) in an option shows directly under it what works and what does not (`cases` / `case`); comparison and evidence; mockup video, behaviours, screen map, final screens.
   4. Testing & measurement: what was tested and what happened; how success and failure are measured; results.
 - Videos: use `<figure class="video"><video controls src="img/name.mp4"></video><figcaption>…</figcaption></figure>`. Keep each clip short and under 25 MB.
 - This is a case study, not a product landing page: no slogans, marketing copy or calls to action, and no product branding outside my screenshots.
