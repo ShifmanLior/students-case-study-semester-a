@@ -4,44 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product Design Graduate Showcase</title>
-<meta name="claude:search" content="A course showcase website: a full screen hero cycling through product names, then an oversized type index of products or students with grid view, search and an A to Z list. Each entry opens a case study page. White in black and white.">
+<meta name="claude:search" content="A course showcase: a black and white grid of student product design projects, sorted by product or by student. Each card opens a case study page.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<div class="pad">
-<nav><span id="course"></span><span id="school"></span></nav>
-<header class="intro">
-  <h1 class="d">One new feature for <span class="rot" id="rot"><span>Uber</span></span></h1>
-  <div class="meta2">
-    <p class="lead">Every student, alone or in a team, picked a digital product people already use, found one real problem in it, and designed a new feature to solve it.</p>
-    <p><b id="cS"></b>students</p>
-    <p><b id="cF"></b>projects</p>
-    <p><b id="cP"></b>products</p>
-  </div>
+<body class="home">
+<header class="hd pad">
+  <p id="course"></p>
+  <img src="assets/school-logo.png" alt="School of Design, University of Haifa" width="500" height="92">
 </header>
-</div>
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
-<div class="bar pad" role="toolbar" aria-label="Browse">
-  <div class="seg"><button type="button" data-by="p">By product</button><button type="button" data-by="s">By student</button></div>
-  <div class="seg"><button type="button" data-view="i">Index</button><button type="button" data-view="g">Grid</button></div>
-  <input id="q" type="search" placeholder="Search a student, product or feature" aria-label="Search">
-  <span class="n" id="n" role="status"></span>
-</div>
-<main class="pad" id="out"></main>
-<div class="pad">
-  <a class="feature" href="projects/diagnostic-robotics-triage/index.html">
-    <div>
-      <p class="sample">Course sample · instructor’s own work</p>
-      <h2>Conveying the right information to doctors</h2>
-      <p class="small">Lior Shifman · Diagnostic Robotics · 2020–21</p>
-      <span class="btn">Read the case study</span>
-    </div>
-    <img src="projects/diagnostic-robotics-triage/img/screens.webp" alt="The symptom pre-menu on mobile, tablet and desktop">
-  </a>
-<section class="az"><h2>All students, A to Z</h2><div id="az"></div></section>
-</div>
+<main class="pad">
+  <div class="ttl">
+    <h1 class="d">One new feature.</h1>
+    <div class="seg" role="group" aria-label="Sort projects"><button type="button" data-by="p">By product</button><button type="button" data-by="s">By student</button></div>
+  </div>
+  <div class="works" id="out"></div>
+</main>
 <footer><div class="wrap"><span id="foot"></span><span>Product names belong to their owners. Student concepts, not affiliated.</span></div></footer>
-<div id="pv" aria-hidden="true"><div class="art" id="pvi"></div><p id="pvt"></p></div>
 
 <script src="assets/projects.js"></script>
 <script src="assets/site.js"></script>
@@ -52,59 +30,21 @@
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' & '+a[a.length-1];
   const sur=n=>n.split(' ').slice(-1)[0];
-  const names=p=>p.students.map(s=>s[0]);
-  const feat=p=>p.title?esc(p.title):'<i>Feature in progress</i>';
+  const names=p=>p.students.map(s=>s[0]).sort((a,b)=>sur(a).localeCompare(sur(b)));
   const cover=p=>p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:art(p.device,p.i);
-  const products=[...new Set(P.map(p=>p.product))].sort((a,b)=>a.localeCompare(b));
-  const students=P.flatMap(p=>names(p).map(n=>({n,p}))).sort((a,b)=>sur(a.n).localeCompare(sur(b.n)));
-  let by='p',view='i';
-
-  const card=(p,head,sub)=>`<a class="card" href="${p.href}"><div class="art">${cover(p)}</div><h3>${head}</h3><p>${sub}</p></a>`;
-  function draw(){
-    const q=$('q').value.trim().toLowerCase();
-    const list=P.filter(p=>!q||[p.product,p.title,...p.students.flat()].join(' ').toLowerCase().includes(q));
+  const sample={href:'projects/diagnostic-robotics-triage/index.html',head:'Diagnostic Robotics',sub:'Conveying the right information to doctors',who:'Course sample · Lior Shifman',cover:'<img src="projects/diagnostic-robotics-triage/img/screens.webp" alt="">'};
+  const card=c=>`<a class="work" href="${c.href}"><div class="art">${c.cover}</div><h2>${c.head}</h2><p>${c.sub?`<b>${c.sub}</b><br>`:''}${c.who}</p></a>`;
+  function draw(by){
     document.querySelectorAll('[data-by]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by===by));
-    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
-    let h='',count;
-    if(by==='p'){
-      const groups=products.map(name=>({name,x:list.filter(p=>p.product===name)})).filter(g=>g.x.length);
-      count=groups.length+' products';
-      h=view==='i'
-        ?groups.map(g=>g.x.length===1
-          ?`<a class="row" href="${g.x[0].href}" data-pv="${g.x[0].i}"><h2>${esc(g.name)}</h2><div class="info"><b>${esc(and(names(g.x[0])))}</b>${feat(g.x[0])}</div></a>`
-          // two teams on one product: each team gets its own link
-          :`<div class="row" data-pv="${g.x[0].i}"><h2>${esc(g.name)}<sup>×${g.x.length}</sup></h2><div class="info">${g.x.map(p=>`<a href="${p.href}" data-pv="${p.i}"><b>${esc(and(names(p)))}</b>${feat(p)}</a>`).join('')}</div></div>`).join('')
-        :`<div class="grid">${groups.flatMap(g=>g.x).map(p=>card(p,esc(p.product),`<b>${esc(and(names(p)))}</b><br>${feat(p)}`)).join('')}</div>`;
-    }else{
-      // one entry per team, ordered by surname
-      const teams=list.map(p=>({p,n:names(p).sort((a,b)=>sur(a).localeCompare(sur(b)))})).sort((a,b)=>sur(a.n[0]).localeCompare(sur(b.n[0])));
-      count=teams.reduce((t,x)=>t+x.n.length,0)+' students';
-      h=view==='i'
-        ?teams.map(({p,n})=>`<a class="row" href="${p.href}" data-pv="${p.i}"><h2>${n.map(esc).join('<br>')}</h2><div class="info"><b>${esc(p.product)}</b>${feat(p)}</div></a>`).join('')
-        :`<div class="grid">${teams.map(({p,n})=>card(p,n.map(esc).join('<br>'),`<b>${esc(p.product)}</b> · ${feat(p)}`)).join('')}</div>`;
-    }
-    $('n').textContent=count;
-    $('out').innerHTML=list.length?h:`<p class="empty">Nothing matches “${esc(q)}”.</p>`;
+    const list=[...P].sort((a,b)=>by==='p'?a.product.localeCompare(b.product):sur(names(a)[0]).localeCompare(sur(names(b)[0])));
+    $('out').innerHTML=list.map(p=>{
+      const n=and(names(p).map(esc)), product=esc(p.product), title=esc(p.title||'');
+      return card(by==='p'?{href:p.href,cover:cover(p),head:product,sub:title,who:n}:{href:p.href,cover:cover(p),head:n,sub:title,who:product});
+    }).join('')+card(sample);
   }
-
-  $('course').textContent=D.course+' · '+D.term; $('school').textContent=D.school; $('foot').textContent=D.course+' · '+D.term;
-  $('cS').textContent=students.length; $('cF').textContent=P.length; $('cP').textContent=products.length;
-  $('mq').innerHTML=[...products,...products].map(p=>esc(p)+'<i>✶</i>').join('');
-  $('az').innerHTML=students.map(s=>`<a href="${s.p.href}">${esc(s.n)}<span>${esc(s.p.product)}</span></a>`).join('');
-  document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{by=b.dataset.by;draw()});
-  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;draw()});
-  $('q').oninput=draw;
-
-  const still=matchMedia('(prefers-reduced-motion: reduce)'); let r=products.indexOf('Uber');
-  setInterval(()=>{if(still.matches)return;r=(r+1)%products.length;$('rot').innerHTML=`<span>${esc(products[r])}</span>`},1800);
-
-  // preview that follows the cursor over the index
-  const pv=$('pv'), out=$('out');
-  out.addEventListener('pointermove',e=>{const row=e.target.closest('[data-pv]');if(!row){pv.classList.remove('on');return}
-    const p=P[+row.dataset.pv];$('pvi').innerHTML=cover(p);$('pvt').textContent=p.product+' · '+and(names(p));
-    pv.style.left=e.clientX+'px';pv.style.top=e.clientY+'px';pv.classList.add('on')});
-  out.addEventListener('pointerleave',()=>pv.classList.remove('on'));
-  draw();
+  $('course').textContent=D.course+' · '+D.term; $('foot').textContent=D.course+' · '+D.term;
+  document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>draw(b.dataset.by));
+  draw('p');
 })();
 </script>
 </body>
