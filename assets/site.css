@@ -170,3 +170,17 @@ dialog.zoom img{width:100%;height:100%;object-fit:contain;cursor:zoom-out;paddin
 .slot.phone{aspect-ratio:9/16;min-height:0}
 .slot.wide{min-height:clamp(220px,36vw,460px)}
 .work .art .slot{width:100%;height:100%;border-radius:0;font-size:22px}
+
+figure h3{margin-bottom:8px}
+.video iframe,.video video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+.slot.video-slot{aspect-ratio:16/9}
+.phones figcaption{text-align:left}
+.dark .phones figcaption,.stageset:not(.light) figcaption{color:#a8a8a8}
+.pros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px 40px;margin-top:24px}
+.pros h4{margin:0 0 6px;font-size:15px}
+.pros ul{margin:0;padding:0;list-style:none}
+.pros li{padding:8px 0 8px 24px;border-top:1px solid var(--line);position:relative;font-size:15.5px}
+.pros li::before{content:"+";position:absolute;left:2px;font-weight:700}
+.pros>div+div li::before{content:"−"}
+.option .pros p{margin:0}
+.col .option+.option{margin-top:48px}

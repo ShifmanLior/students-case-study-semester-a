@@ -10,7 +10,7 @@ data = json.loads((root / "data/projects.json").read_text(encoding="utf-8"))
     "window.SHOWCASE=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 MARK = "<!-- placeholder -->"
-STAGES = ["Background", "The problem", "Research", "Designs", "Testing"]
+STAGES = ["Background &amp; research", "The problem", "Design", "Testing &amp; measurement"]
 for n, p in enumerate(data["projects"]):
     page = root / "projects" / p["slug"] / "index.html"
     if page.exists() and MARK not in page.read_text(encoding="utf-8"):

@@ -15,17 +15,23 @@ Put my three strongest final screens at the top. Attached are the course templat
 
 **Design: do not change it.**
 - Return the complete HTML file, built on the template.
-- Keep the section order, headings "1 Background", "2 The problem", "3 Research", "4 Designs", "5 Testing" and the optional "6 What I learned", tags and class names. No CSS, `style` attributes, new classes, scripts, fonts, colours, icons, emoji or logos.
-- You may only repeat or delete existing blocks (an assumption, insight, step, figure, screen, metric) to match what I really have. Section 6 is optional.
+- Keep the section order, headings "1 Background & research", "2 The problem", "3 Design", "4 Testing & measurement", tags and class names. No CSS, `style` attributes, new classes, scripts, fonts, colours, icons, emoji or logos.
+- You may only repeat or delete existing blocks (an assumption, insight, step, figure, screen, metric) to match what I really have. All four sections stay.
 - Navigation stays as it is: only "All projects".
-- **Writing style: explain the project, plainly and schematically.** Headlines say what the section contains ("Research methods and findings"), in plain words. No slogans, punchlines, wordplay, taglines or dramatic short phrases. Each block answers one question (what, who, why, how, what happened) in at most two sentences.
-- Visuals are welcome in every section. Where one of my images explains better than text (screenshot, diagram, sketch, photo, chart), use it, with a factual caption.
+- **Writing style: research and explanation, not marketing.** Explain what the solution does and why it works; do not sell it. Headlines say what the section contains, in plain words. No slogans, punchlines or taglines. At most two or three sentences per block.
+- **Every visual has a caption under it that explains what we see** and what to notice.
+- What goes where:
+  1. Background & research: the product, the user, what we did; the current product (screens, flow) with explanation; research methods, videos, data, charts, insights. Everything needed to understand the world of the product.
+  2. The problem: the problems found and the main one; priority and why; evidence of the problem and of the need (usage, user videos, data); assumptions; job to be done.
+  3. Design: sketches and options, each with its goal, key points, advantages and disadvantages; comparison and evidence; journeys, mockup video, behaviours, screen map, final screens.
+  4. Testing & measurement: what was tested and what happened; how success and failure are measured; results.
+- Videos: use `<figure class="video"><video controls src="img/name.mp4"></video><figcaption>…</figcaption></figure>`. Keep each clip short and under 25 MB.
 - This is a case study, not a product landing page: no slogans, marketing copy or calls to action, and no product branding outside my screenshots.
 
 **Content: only what I gave you.**
 - Never invent or embellish research, interviews, participants, quotes, numbers, dates, assumptions, results or lessons. No plausible-sounding filler.
 - A target is not a result. Label metrics "target" unless I say I measured them.
-- If something a section needs is missing, do not fill it. First ask me all your questions in one list. If I don't have it, remove that block, or if the whole section (1–5) is empty, keep its heading with `<p class="note">Not part of this project.</p>`.
+- If something a section needs is missing, do not fill it. First ask me all your questions in one list. If I don't have it, remove that block, or if the whole section (1–4) is empty, keep its heading with `<p class="note">Not part of this project.</p>`.
 - You may tighten, translate into plain English and shorten my writing without changing its meaning. Short sentences, first person ("I" or "we").
 - Do not edit, redraw, generate or mock up screenshots. Use only the files I attached.
 
