@@ -1,12 +1,12 @@
 /* Shared design for the whole showcase. Student pages use these classes and never edit this file. */
-@font-face{font-family:Display;src:url(fonts/chakra-petch-latin-400-normal.woff2) format("woff2");font-weight:100 449;font-display:swap}
-@font-face{font-family:Display;src:url(fonts/chakra-petch-latin-500-normal.woff2) format("woff2");font-weight:450 549;font-display:swap}
-@font-face{font-family:Display;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2");font-weight:550 649;font-display:swap}
-@font-face{font-family:Display;src:url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2");font-weight:650 900;font-display:swap}
-@font-face{font-family:Text;src:url(fonts/chakra-petch-latin-400-normal.woff2) format("woff2");font-weight:100 449;font-display:swap}
-@font-face{font-family:Text;src:url(fonts/chakra-petch-latin-500-normal.woff2) format("woff2");font-weight:450 549;font-display:swap}
-@font-face{font-family:Text;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2");font-weight:550 649;font-display:swap}
-@font-face{font-family:Text;src:url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2");font-weight:650 900;font-display:swap}
+@font-face{font-family:Display;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:100 449;font-display:swap}
+@font-face{font-family:Display;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:450 549;font-display:swap}
+@font-face{font-family:Display;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:550 649;font-display:swap}
+@font-face{font-family:Display;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:650 900;font-display:swap}
+@font-face{font-family:Text;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:100 449;font-display:swap}
+@font-face{font-family:Text;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:450 549;font-display:swap}
+@font-face{font-family:Text;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:550 649;font-display:swap}
+@font-face{font-family:Text;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:650 900;font-display:swap}
 :root{color-scheme:light;--bg:#fff;--ink:#0b0b0b;--mute:#666;--line:#e4e4e4;--acc:#0b0b0b;--faint:#c4c4c4;--soft:#f3f3f3;--pad:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -204,5 +204,5 @@ figure h3{margin-bottom:8px}
 .slot{border:0}
 .stageset .slot{background:#fff}
 
-/* Chakra Petch is wider than the old face: no tight tracking */
+/* Barlow needs no tight tracking: no tight tracking */
 h1,h2,h3,.results strong,.stage b,.job{letter-spacing:0}
