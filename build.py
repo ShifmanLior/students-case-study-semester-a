@@ -10,14 +10,73 @@ data = json.loads((root / "data/projects.json").read_text(encoding="utf-8"))
     "window.SHOWCASE=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 MARK = "<!-- placeholder -->"
-STAGES = ["Background &amp; research", "The problem", "Design", "Testing &amp; measurement"]
-for n, p in enumerate(data["projects"]):
+L1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+L2 = L1 + " Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+H = "Lorem ipsum dolor sit amet"
+
+
+def cols(*titles):
+    return '<div class="cols">' + "".join(f"<div><h3>{t}</h3><p>{L2}</p></div>" for t in titles) + "</div>"
+
+
+def slot(title, kind="wide"):
+    return f'<figure><div class="slot {kind}"><b>{title}</b></div><figcaption>{L1}</figcaption></figure>'
+
+
+def phones(*titles):
+    return '<div class="phones">' + "".join(slot(t, "phone") for t in titles) + "</div>"
+
+
+def block(title, inner):
+    return f"<div><h3>{title}</h3>{inner}</div>"
+
+
+def option(title):
+    pros = "".join(f"<div><h4>{t}</h4><ul><li>{L1}</li><li>{L1}</li></ul></div>" for t in ("Advantages", "Disadvantages"))
+    return (f'<div class="option"><div><h3>{title}</h3><p>{L1}</p></div>'
+            f'{phones("Wireframe", "Wireframe")}<div class="pros">{pros}</div></div>')
+
+
+def section(n, ident, name, *blocks):
+    cls = ' class="dark"' if ident == "testing" else ""
+    return (f'<section id="{ident}"{cls}><div class="wrap">\n'
+            f'  <div class="head"><div class="stage"><b>{n}</b>{name}</div><h2>{H}</h2></div>\n'
+            f'  <div class="body"><div class="col">\n' + "\n".join(blocks) + "\n  </div></div>\n</div></section>\n")
+
+
+BODY = (
+    section(1, "background", "Background &amp; research",
+            cols("The product", "The user", "What we did"),
+            block("The product today", phones("Current screen", "Current screen", "Current screen")),
+            block("Research", cols("Method", "Method")),
+            slot("Research video", "video-slot"),
+            slot("Data and charts"),
+            '<div class="ins">' + "".join(f"<article><h3>Insight {i}</h3><p>{L1}</p></article>" for i in (1, 2, 3)) + "</div>")
+    + section(2, "problem", "The problem",
+              f"<p>{L2}</p>",
+              block("Problems by priority", '<ul class="rows">' + "".join(
+                  f'<li><h3>Problem {c}</h3><span class="pill{y}">{t}</span><span class="res">{L1}</span></li>'
+                  for c, t, y in (("A", "Chosen", " yes"), ("B", "Later", ""), ("C", "Out of scope", ""))) + "</ul>"),
+              slot("Evidence: quote, video or data"))
+    + section(3, "design", "Design",
+              slot("Sketches"),
+              option("Option A"),
+              option("Option B"),
+              slot("Prototype video", "video-slot"),
+              block("Final screens", phones("Screen", "Screen", "Screen")))
+    + section(4, "testing", "Testing &amp; measurement",
+              cols("The test", "What happened", "What changed"),
+              slot("Test video or before and after", "video-slot"),
+              cols("Success measure", "Failure measure"))
+)
+
+for p in data["projects"]:
     page = root / "projects" / p["slug"] / "index.html"
     if page.exists() and MARK not in page.read_text(encoding="utf-8"):
         continue
     names = ", ".join(s[0] for s in p["students"])
     product = html.escape(p["product"])
-    steps = "".join(f"<li>{i}. {s}</li>" for i, s in enumerate(STAGES, 1))
+    screens = phones("Key screen", "Second screen", "Third screen")
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(f"""<!DOCTYPE html>
 {MARK}
@@ -31,17 +90,19 @@ for n, p in enumerate(data["projects"]):
 <body>
 <div class="top"><div class="wrap"><a href="../../index.html">← All projects</a><span>{data["course"]} · {data["term"]}</span><img src="../../assets/school-logo.png" alt="School of Design, University of Haifa" width="500" height="92"></div></div>
 <header class="hero"><div class="wrap">
-  <div class="grid2">
-    <div>
-      <div class="kicker">A new feature for {product}</div>
-      <h1>Case study in progress</h1>
-      <p class="lede">By {names}. The full story will appear here once it is submitted.</p>
-    </div>
-    <div class="art" data-art="{p["device"]}" data-n="{n}"></div>
-  </div>
-  <ol class="steps" style="margin-top:48px">{steps}</ol>
-</div></header>
-<footer><div class="wrap"><a href="../../index.html">← All projects</a><span>{names}</span></div></footer>
+  <div class="kicker">A new feature for {product}</div>
+  <h1>Feature name</h1>
+  <p class="lede">{L1}</p>
+</div>
+<div class="wrap"><div class="stageset">{screens}</div>
+  <dl class="meta">
+    <div><dt>Designed by</dt><dd>{names}</dd></div>
+    <div><dt>For</dt><dd>Lorem ipsum</dd></div>
+    <div><dt>Platform</dt><dd>Lorem ipsum</dd></div>
+  </dl>
+</div>
+</header>
+{BODY}<footer><div class="wrap"><a href="../../index.html">← All projects</a><span>{names}</span></div></footer>
 <script src="../../assets/site.js"></script>
 </body>
 </html>
