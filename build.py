@@ -54,6 +54,11 @@ def section(n, ident, name, *blocks):
             f'  <div class="body"><div class="col">\n' + "\n".join(blocks) + "\n  </div></div>\n</div></section>\n")
 
 
+def pair(text, picture, flip=False):
+    """A text layout beside an image; flip puts the image on the left."""
+    return f'<div class="pair{" flip" if flip else ""}"><div>{text}</div>{slot(picture, "pic")}</div>'
+
+
 S = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 lead = f'<p class="lead">{S}</p>'
 two = f'<div class="two"><p>{L1}</p><p>{L1}</p></div>'
@@ -68,26 +73,31 @@ def items(*names):
 def terms(*names):
     return '<dl class="terms">' + "".join(f"<div><dt>{n}</dt><dd>{S}</dd></div>" for n in names) + "</dl>"
 
+lead = pair(lead, "Image")
+two = pair(f"<p>{L1}</p><p>{L1}</p>", "Image", True)
+quote = pair(quote, "Photo of the user", True)
+job = pair(job, "Image of the situation")
+
 
 BODY = (
     section(1, "background", "Background &amp; research",
             lead,
             phones("Current screen", "Current screen", "Current screen"),
-            terms("The product", "The user", "What we did"),
+            pair(terms("The product", "The user", "What we did"), "Image", True),
             slot("Research video", "video-slot"),
             quote,
             slot("Data, charts or current flow"))
     + section(2, "problem", "The problem",
               job,
               slot("Evidence: photo, video or journey map"),
-              block("Problems by priority", items("Problem A (chosen)", "Problem B", "Problem C")))
+              block("Problems by priority", pair(items("Problem A (chosen)", "Problem B", "Problem C"), "Image of the problem")))
     + section(3, "design", "Design",
               slot("Sketches"),
               option("Option A"),
               option("Option B"),
               slot("Prototype video or animation", "video-slot"),
               phones("Final screen", "Final screen", "Final screen"),
-              terms("Decision 1", "Decision 2"))
+              pair(terms("Decision 1", "Decision 2"), "Detail of the design"))
     + section(4, "testing", "Testing &amp; measurement",
               lead,
               slot("Test video or before and after", "video-slot"),

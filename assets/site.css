@@ -295,3 +295,15 @@ code{font-size:13px}
 h1,.head h2,.hero h1,.kv-title{max-width:none;text-wrap:balance}
 h2,h3{text-wrap:balance}
 p,figcaption,li{text-wrap:pretty}
+
+/* every text layout goes with an image; .flip puts the image on the left */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}
+.pair>div>*{margin-block:0}
+.pair>div>p+p{margin-top:1em}
+.pair.flip>figure{order:-1}
+.slot.pic{aspect-ratio:4/3;min-height:0;width:100%}
+.pair .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--soft)}
+.pair .quote{padding:0}
+.pair .terms div{grid-template-columns:minmax(0,1fr);gap:4px}
+.pair .terms dd{grid-column:auto}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.pair.flip>figure{order:0}}

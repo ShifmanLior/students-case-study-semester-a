@@ -50,3 +50,5 @@ Visuals can be screenshots, photos, diagrams, charts, sketches, video or animati
 Text layouts you may use, only these classes, chosen by what the content is: `lead` (opening paragraph), `two` (longer text in two columns), `quote` (a real user quote), `job` (problem statement or Job To Be Done), `list` (ordered items), `terms` (name and explanation). The page guide shows each one.
 
 The visual leads the page. Keep text short: at most two or three sentences between visuals, and vary the text layouts. The hero has one visual only, which may be a GIF or a muted looping video. Ask me which hero I want: title above the visual (default), text on the visual at bottom left (`keyvisual over`), or text centred on the visual (`keyvisual over center`). The page guide shows all three.
+
+Every text layout sits beside one of my images, never on its own: `<div class="pair"><div>…text layout…</div><figure class="shot">…image and caption…</figure></div>`. Add `flip` to the class to put the image on the left, and alternate sides. If I gave no suitable image for a text, ask me for one.
