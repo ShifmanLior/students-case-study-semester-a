@@ -32,7 +32,7 @@
   const sur=n=>n.split(' ').slice(-1)[0];
   const names=p=>p.students.map(s=>s[0]).sort((a,b)=>sur(a).localeCompare(sur(b)));
   const cover=p=>/\.(mp4|webm)$/.test(p.cover)?`<video src="projects/${p.slug}/${esc(p.cover)}" autoplay muted loop playsinline></video>`:p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:p.logo?`<img class="logo" src="${p.logo}" alt="">`:art(p.device,p.i);
-  const guide={href:'projects/guide/index.html',head:'Page guide',sub:'What goes where on your page',who:'For students',cover:'<div class="slot"><b>What goes where?</b></div>'};
+  const guide={href:'projects/guide/index.html',head:'Page guide',sub:'',who:'For students',cover:'<div class="slot"><b>What goes where?</b></div>'};
   const card=c=>`<${c.href?'a':'div'} class="work"${c.href?` href="${c.href}"`:''}><div class="art">${c.cover}</div><h2>${c.head}</h2><p>${c.sub?`<b>${c.sub}</b><br>`:''}${c.who}</p></${c.href?'a':'div'}>`;
   function draw(by){
     document.querySelectorAll('[data-by]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by===by));
