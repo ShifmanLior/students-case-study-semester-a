@@ -109,6 +109,12 @@ for p in data["projects"]:
     page = root / "projects" / p["slug"] / "index.html"
     if page.exists() and MARK not in page.read_text(encoding="utf-8"):
         continue
+    if not data.get("projectPages", True):
+        # placeholders are removed while the switch is off; submitted pages are never touched
+        page.unlink(missing_ok=True)
+        if page.parent.exists() and not any(page.parent.iterdir()):
+            page.parent.rmdir()
+        continue
     names = ", ".join(s[0] for s in p["students"])
     product = html.escape(p["product"])
     page.parent.mkdir(parents=True, exist_ok=True)

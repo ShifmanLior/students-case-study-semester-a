@@ -345,3 +345,6 @@ p,figcaption,li{text-wrap:pretty}
 @media(max-width:640px){.top .wrap>span.course{text-align:left}}
 .hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){.hero .meta{grid-template-columns:minmax(0,1fr)}}
+
+/* cards without a page do not react to the pointer */
+div.work:hover .art img,div.work:hover .art svg{scale:1}
