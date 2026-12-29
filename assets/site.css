@@ -325,3 +325,4 @@ p,figcaption,li{text-wrap:pretty}
 .hd p{line-height:40px}
 @media(max-width:640px){.top .wrap{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.top .wrap>span{order:3;grid-column:1/-1;border:0;padding:0;line-height:1.4}.hd p{line-height:1.4}}
 .hd,main.pad{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var(--pad)))}
+.works{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
