@@ -399,3 +399,7 @@ figure.big figcaption{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var
 .slider-nav .arrow{display:block;width:0;height:0;margin:auto;border-block:8px solid transparent}
 .slider-nav .prev{border-right:13px solid currentColor}
 .slider-nav .next{border-left:13px solid currentColor}
+/* the triangle itself is the button: no frame, same comfortable tap area */
+.slider-nav button,.slider-nav button:hover{border:0;background:none;color:var(--ink)}
+.slider-nav button:hover{opacity:.6}
+.slider-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
