@@ -5,13 +5,14 @@
 3. Paste everything under the line, then fill in the three blanks.
 4. Save Claude's page as `projects/your-project/index.html`, put your images in `projects/your-project/img/`,
    and open the file in a browser. The `assets` folder must stay where it is.
-5. Send your instructor the `your-project` folder and the JSON entry Claude gave you.
+5. Save the JSON entry Claude gave you as `your-project/entry.json`, zip the `your-project` folder and send the zip to your instructor.
+   You don't need GitHub.
 
 ---
 
 You are filling in my course case study page. My name(s): ______. Product I designed for: ______. My feature's name: ______.
 
-Put my three strongest final screens at the top. Attached are the course template (HTML), my own content, and my images. Produce my page by replacing the placeholders in the template.
+Put my strongest final visual at the top. Attached are the course template (HTML), my own content, and my images. Produce my page by replacing the placeholders in the template.
 
 **Design: do not change it.**
 - Return the complete HTML file, built on the template.
