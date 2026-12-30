@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Run after editing data/projects.json:  python3 build.py
-Writes assets/projects.js, creates/refreshes placeholder pages (never touches a submitted page)
-and rebuilds student-kit.zip."""
-import html, json, pathlib, zipfile
+Writes assets/projects.js, creates/refreshes placeholder pages (never touches a submitted page)."""
+import html, json, pathlib
 
 root = pathlib.Path(__file__).parent
 data = json.loads((root / "data/projects.json").read_text(encoding="utf-8"))
@@ -156,10 +155,4 @@ for p in data["projects"]:
 </html>
 """, encoding="utf-8")
 
-with zipfile.ZipFile(root / "student-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    z.write(root / "student-kit/PROMPT.md", "student-kit/PROMPT.md")
-    z.write(root / "student-kit/template.html", "student-kit/projects/your-project/index.html")
-    for f in sorted((root / "assets").rglob("*")):
-        if f.is_file() and f.name != "projects.js":
-            z.write(f, "student-kit/" + f.relative_to(root).as_posix())
 print(f'{len(data["projects"])} projects built')

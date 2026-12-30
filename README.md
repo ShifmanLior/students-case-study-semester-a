@@ -9,7 +9,6 @@ Static site, no dependencies. Open `index.html`, or serve the folder.
 | `projects/guide/` | Page guide: what goes where |
 | `assets/` | The one shared design (CSS, JS, fonts) |
 | `data/projects.json` | Projects and students |
-| `student-kit/` | Prompt and template; `student-kit.zip` is what you send students |
 
 ## Adding a student's page
 1. Put their folder in `projects/<slug>/` (replacing the placeholder, if there is one), and set `"projectPages": true` in `data/projects.json` so the home cards link to the pages again.
