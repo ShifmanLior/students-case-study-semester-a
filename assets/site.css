@@ -384,3 +384,4 @@ figure.big figcaption{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var
   .work .art .brand img{width:72%;height:56%}
 }
 @media(max-width:640px){.ttl .seg{margin-left:0}}
+.ttl h1.d{font-size:clamp(26px,2.6vw,34px)}
