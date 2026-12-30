@@ -34,13 +34,13 @@
   const cover=p=>/\.(mp4|webm)$/.test(p.cover)?`<video src="projects/${p.slug}/${esc(p.cover)}" autoplay muted loop playsinline></video>`:p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:art(p.device,p.i);
   const brand=p=>p.logo?`<span class="brand"><img src="${p.logo}" alt=""></span>`:'';
   const guide={href:'projects/guide/index.html',head:'Page guide',sub:'',who:'For students',cover:'<div class="slot"><b>What goes where?</b></div>'};
-  const card=c=>`<${c.href?'a':'div'} class="work"${c.href?` href="${c.href}"`:''}><div class="art">${c.cover}</div><h2>${c.head}</h2><p>${c.sub?`<b>${c.sub}</b><br>`:''}${c.who}</p></${c.href?'a':'div'}>`;
+  const card=c=>`<${c.href?'a':'div'} class="work"${c.href?` href="${c.href}"`:''}><div class="art">${c.cover}</div><h2>${c.head}</h2><p>${c.sub?`<b>${c.sub}</b><br>`:''}${c.who}</p>${c.desc?`<p class="desc">${c.desc}</p>`:''}</${c.href?'a':'div'}>`;
   function draw(by){
     document.querySelectorAll('[data-by]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by===by));
     const list=[...P].sort((a,b)=>by==='p'?a.product.localeCompare(b.product):sur(names(a)[0]).localeCompare(sur(names(b)[0])));
     $('out').innerHTML=list.map(p=>{
-      const n=and(names(p).map(esc)), product=esc(p.product), title=esc(p.title||'');
-      return card(by==='p'?{href:p.href,cover:cover(p)+brand(p),head:product,sub:title,who:n}:{href:p.href,cover:cover(p)+brand(p),head:n,sub:title,who:product});
+      const n=and(names(p).map(esc)), product=esc(p.product), title=esc(p.title||''), desc=esc(p.description||'Lorem ipsum dolor sit amet, consectetur adipiscing elit.');
+      return card(by==='p'?{href:p.href,cover:cover(p)+brand(p),head:product,sub:title,who:n,desc}:{href:p.href,cover:cover(p)+brand(p),head:n,sub:title,who:product,desc});
     }).join('')+card(guide);
     window.motion($('out'));
   }
