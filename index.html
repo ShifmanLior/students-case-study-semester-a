@@ -38,10 +38,10 @@
   function draw(by){
     document.querySelectorAll('[data-by]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by===by));
     const list=[...P].sort((a,b)=>by==='p'?a.product.localeCompare(b.product):sur(names(a)[0]).localeCompare(sur(names(b)[0])));
-    $('out').innerHTML=card(guide)+list.map(p=>{
+    $('out').innerHTML=list.map(p=>{
       const n=and(names(p).map(esc)), product=esc(p.product), title=esc(p.title||'');
       return card(by==='p'?{href:p.href,cover:cover(p)+brand(p),head:product,sub:title,who:n}:{href:p.href,cover:cover(p)+brand(p),head:n,sub:title,who:product});
-    }).join('');
+    }).join('')+card(guide);
     window.motion($('out'));
   }
   $('course').innerHTML=`<b>${esc(D.course)}</b><small>${esc(D.term)}</small>`;
