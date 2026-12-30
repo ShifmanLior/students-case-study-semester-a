@@ -28,7 +28,7 @@
   const D=window.SHOWCASE, P=D.projects.map((p,i)=>({...p,i,href:D.projectPages===false?'':`projects/${p.slug}/index.html`}));
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' & '+a[a.length-1];
+  const and=a=>a.join(', ');
   const sur=n=>n.split(' ').slice(-1)[0];
   const names=p=>p.students.map(s=>s[0]).sort((a,b)=>sur(a).localeCompare(sur(b)));
   const cover=p=>/\.(mp4|webm)$/.test(p.cover)?`<video src="projects/${p.slug}/${esc(p.cover)}" autoplay muted loop playsinline></video>`:p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:art(p.device,p.i);
