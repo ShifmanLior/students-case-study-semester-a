@@ -417,3 +417,4 @@ figure.big figcaption{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var
 }
 /* smaller logo on hover (desktop) */
 @media(hover:hover){.work .art .brand img{width:38%;height:26%}}
+@media(max-width:640px){.top .wrap>span.course{display:none}}
