@@ -385,3 +385,7 @@ figure.big figcaption{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var
 }
 @media(max-width:640px){.ttl .seg{margin-left:0}}
 .ttl h1.d{font-size:clamp(26px,2.6vw,34px)}
+
+/* grey dividers only between items, never above the first one */
+.list li:first-child,.terms div:first-child,.rows li:first-child,.notes .list li{border-top:0;padding-top:0}
+.cols>div{border-top:0;padding-top:0}
