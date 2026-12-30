@@ -35,7 +35,7 @@
   document.querySelectorAll('.slider').forEach(s=>{
     const slides=[...s.children];let n=0;
     const nav=document.createElement('div');nav.className='slider-nav';
-    nav.innerHTML='<button type="button" aria-label="Previous">←</button><span aria-live="polite"></span><button type="button" aria-label="Next">→</button>';
+    nav.innerHTML='<button type="button" aria-label="Previous"><i class="arrow prev" aria-hidden="true"></i></button><span aria-live="polite"></span><button type="button" aria-label="Next"><i class="arrow next" aria-hidden="true"></i></button>';
     const show=k=>{n=(k+slides.length)%slides.length;slides.forEach((e,i)=>e.hidden=i!==n);nav.children[1].textContent=(n+1)+' / '+slides.length};
     nav.children[0].onclick=()=>show(n-1);nav.children[2].onclick=()=>show(n+1);
     s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});

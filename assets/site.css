@@ -395,3 +395,7 @@ figure.big figcaption{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var
 /* no dark divider lines above blocks */
 .col>div:has(>h3),.col>.option,.ins article,.results div{border-top:0;padding-top:0}
 .stages li p{margin-top:16px}
+/* slider controls: solid triangles */
+.slider-nav .arrow{display:block;width:0;height:0;margin:auto;border-block:8px solid transparent}
+.slider-nav .prev{border-right:13px solid currentColor}
+.slider-nav .next{border-left:13px solid currentColor}
