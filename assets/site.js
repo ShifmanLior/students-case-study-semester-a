@@ -24,7 +24,7 @@
       if(e.pointerType!=='mouse')return;
       document.documentElement.classList.add('has-cursor');
       dot.style.translate=`${e.clientX}px ${e.clientY}px`;
-      dot.classList.toggle('big',!!e.target.closest('a,button,.shot img,summary,video'));
+      dot.classList.toggle('big',!!e.target.closest('a,button,.work,.shot img,summary,video'));
     });
     addEventListener('pointerdown',()=>dot.classList.add('down'));
     addEventListener('pointerup',()=>dot.classList.remove('down'));
