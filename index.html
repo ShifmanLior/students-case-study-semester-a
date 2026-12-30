@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product Design Graduate Showcase</title>
 <meta name="claude:search" content="A course showcase: a black and white grid of student product design projects, sorted by product or by student. Each card opens a case study page.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="home">
@@ -15,7 +16,7 @@
 <main class="pad">
   <div class="ttl">
     <div class="intro"><h1 class="d">New feature for a product</h1></div>
-    <div class="seg" role="group" aria-label="Sort projects"><button type="button" data-by="p" aria-label="By product" title="By product"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></button><button type="button" data-by="s" aria-label="By student" title="By student"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button></div>
+    <div class="seg" role="group" aria-label="Sort projects"><button type="button" data-by="p">By product</button><button type="button" data-by="s">By student</button></div>
   </div>
   <div class="works" id="out"></div>
 </main>
@@ -31,7 +32,8 @@
   const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' & '+a[a.length-1];
   const sur=n=>n.split(' ').slice(-1)[0];
   const names=p=>p.students.map(s=>s[0]).sort((a,b)=>sur(a).localeCompare(sur(b)));
-  const cover=p=>/\.(mp4|webm)$/.test(p.cover)?`<video src="projects/${p.slug}/${esc(p.cover)}" autoplay muted loop playsinline></video>`:p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:p.logo?`<img class="logo" src="${p.logo}" alt="">`:art(p.device,p.i);
+  const cover=p=>/\.(mp4|webm)$/.test(p.cover)?`<video src="projects/${p.slug}/${esc(p.cover)}" autoplay muted loop playsinline></video>`:p.cover?`<img src="projects/${p.slug}/${esc(p.cover)}" alt="">`:art(p.device,p.i);
+  const brand=p=>p.logo?`<span class="brand"><img src="${p.logo}" alt=""></span>`:'';
   const guide={href:'projects/guide/index.html',head:'Page guide',sub:'',who:'For students',cover:'<div class="slot"><b>What goes where?</b></div>'};
   const card=c=>`<${c.href?'a':'div'} class="work"${c.href?` href="${c.href}"`:''}><div class="art">${c.cover}</div><h2>${c.head}</h2><p>${c.sub?`<b>${c.sub}</b><br>`:''}${c.who}</p></${c.href?'a':'div'}>`;
   function draw(by){
@@ -39,7 +41,7 @@
     const list=[...P].sort((a,b)=>by==='p'?a.product.localeCompare(b.product):sur(names(a)[0]).localeCompare(sur(names(b)[0])));
     $('out').innerHTML=card(guide)+list.map(p=>{
       const n=and(names(p).map(esc)), product=esc(p.product), title=esc(p.title||'');
-      return card(by==='p'?{href:p.href,cover:cover(p),head:product,sub:title,who:n}:{href:p.href,cover:cover(p),head:n,sub:title,who:product});
+      return card(by==='p'?{href:p.href,cover:cover(p)+brand(p),head:product,sub:title,who:n}:{href:p.href,cover:cover(p)+brand(p),head:n,sub:title,who:product});
     }).join('');
     window.motion($('out'));
   }
