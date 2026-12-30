@@ -20,7 +20,6 @@
   </div>
   <div class="works" id="out"></div>
 </main>
-<footer><div class="wrap"><span id="foot"></span><span>Product names belong to their owners. Student concepts, not affiliated.</span></div></footer>
 
 <script src="assets/projects.js"></script>
 <script src="assets/site.js"></script>
@@ -45,7 +44,7 @@
     }).join('');
     window.motion($('out'));
   }
-  $('course').innerHTML=`<b>${esc(D.course)}</b><small>${esc(D.term)}</small>`; $('foot').textContent=D.course+' · '+D.term;
+  $('course').innerHTML=`<b>${esc(D.course)}</b><small>${esc(D.term)}</small>`;
   document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>draw(b.dataset.by));
   draw('p');
 })();

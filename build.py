@@ -151,8 +151,7 @@ for p in data["projects"]:
   </dl>
 </div>
 </header>
-{BODY}<footer><div class="wrap"><a href="../../index.html"><i class="tri" aria-hidden="true"></i>All projects</a><span>{names}</span></div></footer>
-<script src="../../assets/site.js"></script>
+{BODY}<script src="../../assets/site.js"></script>
 </body>
 </html>
 """, encoding="utf-8")
