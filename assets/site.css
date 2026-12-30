@@ -389,3 +389,6 @@ figure.big figcaption{padding-inline:max(var(--pad),calc((100% - 1240px)/2 + var
 /* grey dividers only between items, never above the first one */
 .list li:first-child,.terms div:first-child,.rows li:first-child,.notes .list li{border-top:0;padding-top:0}
 .cols>div{border-top:0;padding-top:0}
+
+/* hero titles: bold */
+.hero h1,.keyvisual h1,.keyvisual .kv-text h1,.kv h1,.kv h3,.kv strong,.kv .kv-title,.kv-demo h4,.kv-title{font-weight:700}
