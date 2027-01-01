@@ -12,9 +12,15 @@
   document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=window.art(e.dataset.art,+e.dataset.n));
 
   document.querySelectorAll('.chart').forEach(c=>c.querySelectorAll('[data-v]').forEach(b=>b.style.setProperty('--h',(b.dataset.v/c.dataset.max*78)+'%')));
-  // Videos that play by themselves stay still for people who ask for less motion
+  // Every video plays by itself like a GIF: muted, looping, inline on phones.
+  // Add data-sound to a <video> to keep it as a normal player with sound and controls.
+  // People who ask for less motion get a still video with controls instead.
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
-  window.motion=root=>root.querySelectorAll('video[autoplay]').forEach(v=>{v.muted=true;if(calm.matches){v.autoplay=false;v.pause();v.controls=true}});
+  window.motion=root=>root.querySelectorAll('video:not([data-sound])').forEach(v=>{
+    v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');
+    if(calm.matches){v.autoplay=false;v.pause();v.controls=true}
+    else{v.autoplay=true;v.controls=false;v.play().catch(()=>{})}
+  });
   window.motion(document);
 
   // Round cursor: inverts what is under it, grows over anything clickable, shrinks on press
