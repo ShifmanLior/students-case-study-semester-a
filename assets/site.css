@@ -108,7 +108,6 @@ figcaption{font-size:14.5px;color:var(--mute);margin-top:12px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;margin-right:10px;border:1px solid var(--acc);border-radius:0;color:var(--acc);text-decoration:none;font-weight:600}
 .btn:hover{background:var(--acc);color:#fff}
 .note{font-size:14.5px;color:var(--mute);border-left:3px solid var(--faint);padding-left:14px}
-.note+.note{margin-top:12px}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
 .results div{border-top:2px solid var(--ink);padding-top:14px}
 .results strong{display:block;font:600 clamp(64px,9vw,116px)/1 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--acc);letter-spacing:-.05em;margin-bottom:8px}
